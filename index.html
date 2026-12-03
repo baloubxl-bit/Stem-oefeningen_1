@@ -79,6 +79,16 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-of
 .btn:disabled{opacity:.5;cursor:default}
 .acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .fb{margin-top:16px;padding:12px 14px;border-radius:10px;font-weight:600}
+.ta{display:block;width:100%;min-height:130px;font:inherit;font-size:1.05rem;line-height:1.45;padding:10px 12px;margin-top:14px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.ta:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.ta[readonly]{opacity:.85}
+.model{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--bg);border-left:6px solid var(--yel)}
+.model b{display:block;margin-bottom:4px}.model p{margin:0 0 8px}.model p:last-child{margin:0}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.kw span{padding:3px 10px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:.9rem}
+.kw .y{border-color:var(--teal);background:var(--okbg)}.kw .n{border-color:var(--red);background:var(--badbg)}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.grade .btn{padding:10px 6px}
 .fb.ok{background:var(--okbg);border-left:6px solid var(--teal)}.fb.bad{background:var(--badbg);border-left:6px solid var(--red)}
 .hint{margin-top:14px;padding:10px 14px;border:2px dashed var(--line);border-radius:10px;color:var(--mute)}.hint p:last-child{margin:0}
 .lad{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
@@ -115,7 +125,10 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-of
     <div class="qt hidden" id="qt"></div>
     <div class="eqrow" id="eq"></div>
     <div class="opts hidden" id="opts"></div>
-    <div class="acts"><button class="btn" id="check">Controleer</button><button class="btn ghost" id="hintbtn">Hint</button></div>
+    <textarea class="ta hidden" id="oa" aria-label="Jouw antwoord" placeholder="Typ hier je antwoord in volledige zinnen."></textarea>
+    <div class="model hidden" id="model" role="status"></div>
+    <div class="grade hidden" id="grade" role="group" aria-label="Beoordeel je antwoord"><button class="btn ghost" data-g="1">Juist</button><button class="btn ghost" data-g="0.5">Half juist</button><button class="btn ghost" data-g="0">Fout</button></div>
+    <div class="acts" id="ctl"><button class="btn" id="check">Controleer</button><button class="btn ghost" id="hintbtn">Hint</button></div>
     <div class="hint hidden" id="hint"></div>
     <div class="fb hidden" id="fb" role="status"></div>
     <div class="acts hidden" id="nextrow"><button class="btn" id="next">Volgende</button></div>
@@ -938,6 +951,10 @@ const MODES={
  micro:{t:"Microscoop",d:"Oculair en objectief, vergroting berekenen en de stappen",g:"Gemiddeld",topic:"micro"},
  omstand:{t:"Groei van micro-organismen",d:"40 °C, vocht, voeding, zuurstof en waarom ze verminderen",g:"Start",topic:"omstand"},
  effect:{t:"Effecten en bewaartechnieken",d:"Positief of negatief, en welke factor elke bewaartechniek gebruikt",g:"Gemiddeld",topic:"effect"},
+ open1:{t:"Open vragen",d:"10 examenvragen uit thema 1. Je schrijft je antwoord en vergelijkt met het modelantwoord.",g:"Examen",kind:"open",th:[1],n:10},
+ open2:{t:"Open vragen",d:"10 examenvragen uit thema 2. Je schrijft je antwoord en vergelijkt met het modelantwoord.",g:"Examen",kind:"open",th:[2],n:10},
+ open3:{t:"Open vragen",d:"10 examenvragen uit thema 3. Je schrijft je antwoord en vergelijkt met het modelantwoord.",g:"Examen",kind:"open",th:[3],n:10},
+ openall:{t:"Open vragen thema 1 tot 3",d:"15 open examenvragen, 5 per thema. Je schrijft je antwoord en beoordeelt jezelf.",g:"Examen",kind:"open",th:[1,2,3],n:15},
  mix1:{t:"Alles door elkaar",d:"10 vragen uit thema 1, met 3 levens",g:"Meester",kind:"mix",topics:T1},
  exam1:{t:"Proefexamen thema 1",d:"15 vragen over alle onderwerpen van thema 1, zonder levens",g:"Examen",kind:"exam",plan:()=>T1.flatMap(t=>rep(t,2)).concat(sample(T1,3))},
  mix2:{t:"Alles door elkaar",d:"10 vragen uit thema 2, met 3 levens",g:"Meester",kind:"mix",topics:T2},
@@ -948,11 +965,86 @@ const MODES={
   plan:()=>T1.concat(sample(T1,2),T2,sample(T2,2),rep("groei",3),rep("micro",2),rep("omstand",2),rep("effect",2))}
 };
 const THEMES=[
- {n:"Thema 1",s:"Het Sportlab",groups:[["Omzettingen",["len1","len2","mass","time","sci","book"]],["Meten en verwerken",["groot","nauw","tabel","verband","onderz"]],["Thema 1 oefenen",["mix1","exam1"]]]},
- {n:"Thema 2",s:"Weet wat je eet",groups:[["Voeding",["bewerkt","stoffen","etiket"]],["Gezond leven",["driehoek","keuzes"]],["Thema 2 oefenen",["mix2","exam2"]]]},
- {n:"Thema 3",s:"In het klein",groups:[["Micro-organismen",["groei","micro","omstand","effect"]],["Thema 3 oefenen",["mix3","exam3"]]]}
+ {n:"Thema 1",s:"Het Sportlab",groups:[["Omzettingen",["len1","len2","mass","time","sci","book"]],["Meten en verwerken",["groot","nauw","tabel","verband","onderz"]],["Thema 1 oefenen",["mix1","open1","exam1"]]]},
+ {n:"Thema 2",s:"Weet wat je eet",groups:[["Voeding",["bewerkt","stoffen","etiket"]],["Gezond leven",["driehoek","keuzes"]],["Thema 2 oefenen",["mix2","open2","exam2"]]]},
+ {n:"Thema 3",s:"In het klein",groups:[["Micro-organismen",["groei","micro","omstand","effect"]],["Thema 3 oefenen",["mix3","open3","exam3"]]]}
 ];
 function genTopic(t,sub){if(t==="conv")return convQ(sub||pick(CONV));return TOPICS[t].g()}
+
+/* =========================================================
+   OPEN VRAGEN
+   ========================================================= */
+const norm=x=>String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ");
+const OPEN=[];
+function O(th,topic,q,a,kw){OPEN.push({th,topic,q,a,kw})}
+/* thema 1 */
+O(1,"groot","Wat is een grootheid? Geef een voorbeeld.","Een grootheid is een eigenschap van een voorwerp die je kunt meten met een meetinstrument. Bijvoorbeeld de lengte, gemeten met een lintmeter.",[["eigenschap"],["meten","meetinstrument"],["lengte","massa","tijd","volume","temperatuur","snelheid","energie"]]);
+O(1,"groot","Wat is een eenheid? Geef een voorbeeld.","Een eenheid is de maat waarin je een grootheid uitdrukt met een getalwaarde. Bijvoorbeeld de meter voor de lengte.",[["maat"],["getal"],["meter","seconde","kilogram","gram","liter","joule","minuut"]]);
+O(1,"groot","Waaruit bestaat een meetresultaat? Leg uit met het voorbeeld t = 12,25 s.","Een meetresultaat bestaat uit het symbool van de grootheid (t), het =-teken, het maatgetal (12,25) en het symbool van de eenheid (s).",[["symbool"],["grootheid"],["maatgetal","getal"],["eenheid"]]);
+O(1,"groot","Elke grootheid heeft een hoofdeenheid en afgeleide eenheden. Leg uit wat dat betekent met een voorbeeld.","De hoofdeenheid is de belangrijkste eenheid, bv. de meter voor lengte. Afgeleide eenheden zijn grotere of kleinere eenheden van dezelfde grootheid, bv. de kilometer en de centimeter.",[["hoofdeenheid"],["groter","kleiner"],["meter","seconde","kilogram"],["kilometer","centimeter","millimeter","minuut","gram","uur"]]);
+O(1,"groot","Waarom is het moeilijk om sportprestaties te vergelijken als ze in verschillende eenheden staan? Wat moet je doen?","Je kunt getallen alleen vergelijken als ze in dezelfde eenheid staan. Je moet de meetresultaten dus eerst omzetten naar dezelfde eenheid, bv. 196 cm = 1,96 m.",[["dezelfde","zelfde"],["eenheid","eenheden"],["omzetten","omreken","zet"]]);
+O(1,"nauw","Leg het verschil uit tussen de meetnauwkeurigheid en het meetbereik van een meetinstrument.","De meetnauwkeurigheid is de kleinste schaalverdeling die je kunt aflezen. Het meetbereik is de maximale waarde die je kunt aflezen.",[["kleinste"],["schaalverdeling"],["maximale","grootste","hoogste"],["meetbereik","bereik"]]);
+O(1,"nauw","Met welke twee dingen houd je rekening als je een meetinstrument kiest? Leg uit met een voorbeeld.","Met de meetnauwkeurigheid en het meetbereik. Om 100 m af te meten heb je een rolmeter met een meetbereik van minstens 100 m nodig, en je kiest de kleinste schaalverdeling die je nodig hebt.",[["nauwkeurigheid","nauwkeurig"],["meetbereik","bereik"]]);
+O(1,"nauw","Waarom zijn nauwkeurige meetinstrumenten zo belangrijk in sport?","Kleine verschillen in tijd, afstand of hoogte kunnen het verschil maken tussen winst en verlies. Bij een 100 m sprint kan 0,01 s beslissen wie wint.",[["verschil","klein"],["winst","winnen","verlies","verliezen"],["0,01","honderdste","precies","nauwkeurig"]]);
+O(1,"nauw","Hoe kun je de tijd bij een sprint nauwkeuriger meten dan met een chronometer in de hand? Leg uit.","Met een fotofinish of automatische tijdregistratie. Een speciale camera legt vast wanneer elke atleet de finishlijn passeert, zodat je verschillen ziet die je met het blote oog niet ziet.",[["fotofinish","automatisch","elektronisch","camera"],["finishlijn","finish"],["oog","nauwkeurig"]]);
+O(1,"nauw","Leg uit hoe de tijdmeting met chips bij een marathon werkt.","Elke loper draagt een chip. Op het parcours liggen tijdmatten met sensoren. Loopt een loper over een mat, dan zendt de chip een signaal uit dat door de sensor wordt opgevangen en naar een computer gestuurd die de tijd registreert.",[["chip"],["tijdmat","mat","detectiepoort"],["sensor"],["signaal"],["computer"]]);
+O(1,"tabel","Wat is het verschil tussen de gegeven en de gemeten grootheid? Hoe noem je ze nog?","De gegeven grootheid kun je al invullen voor de start van het experiment: de onafhankelijke grootheid. De gemeten grootheid meet je tijdens het experiment: de afhankelijke grootheid.",[["voor","vooraf","start"],["tijdens"],["onafhankelijk"],["afhankelijk"]]);
+O(1,"tabel","Hoe noteer je meetgegevens correct in een tabel?","In de eerste rij of kolom noteer je de gegeven grootheid, in de tweede de gemeten grootheid. In de hoofding schrijf je de grootheden met hun eenheid in symbolen. In de rijen of kolommen daarna vul je de meetresultaten in volgens de nauwkeurigheid van het meetinstrument.",[["eerste"],["gegeven"],["gemeten"],["symbool","symbolen","eenheid"],["nauwkeurigheid"]]);
+O(1,"tabel","Welke grootheid komt op de horizontale as van een grafiek en welke op de verticale as? Wat moet er nog bij elke as staan?","Op de horizontale as (x-as) komt de gegeven grootheid, op de verticale as (y-as) de gemeten grootheid. Bij elke as staat de grootheid met haar eenheid, en de assen eindigen op een pijl.",[["horizontaal","horizontale","x-as"],["gegeven"],["verticaal","verticale","y-as"],["gemeten"],["eenheid"]]);
+O(1,"verband","Leg uit wat een recht evenredig verband is. Hoe ziet de grafiek eruit?","Als de ene grootheid verdubbelt, verdubbelt de andere ook. De verhouding (deling) tussen beide blijft constant. De grafiek is een halfrechte uit de oorsprong.",[["verdubbel"],["verhouding","deling","gedeeld"],["constant","gelijk"],["halfrechte","rechte"],["oorsprong"]]);
+O(1,"verband","Leg uit wat een omgekeerd evenredig verband is. Hoe ziet de grafiek eruit?","Als de ene grootheid verdubbelt, halveert de andere. Het product van beide blijft constant. De grafiek is een kromme of hyperbool.",[["verdubbel"],["halveer","halveert","helft"],["product","vermenigvuldig","maal"],["constant","gelijk"],["hyperbool","kromme"]]);
+O(1,"verband","Een fietser rijdt met constante snelheid. Wat gebeurt er met de tijd als de afstand verdubbelt? Verklaar.","De tijd verdubbelt ook. Bij een constante snelheid zijn afstand en tijd recht evenredig: de verhouding afstand : tijd (de snelheid) blijft gelijk.",[["verdubbel"],["recht evenredig"],["snelheid","verhouding"]]);
+O(1,"verband","Een loper loopt 100 m. Wat gebeurt er met de tijd als de loopsnelheid verdubbelt? Verklaar.","De tijd halveert. Bij een vaste afstand zijn snelheid en tijd omgekeerd evenredig: het product snelheid · tijd (de afstand) blijft gelijk.",[["halveer","halveert","helft"],["omgekeerd evenredig"],["product","afstand"]]);
+O(1,"verband","Waarom ligt het punt (0, 0) op de grafieklijn van de afstand en de tijd van een fietser?","Bij de start heeft de fietser nog geen afstand afgelegd (0 m) en is er nog geen tijd verstreken (0 s).",[["start","begin"],["0 m","geen afstand","nog niet"],["0 s","geen tijd"]]);
+O(1,"verband","Mo legt met zijn step 5,4 km af in 15 minuten. Bereken zijn gemiddelde snelheid in m/s. Schrijf je berekening op.","Gegeven: afstand = 5,4 km = 5 400 m, tijd = 15 min = 900 s. Gevraagd: snelheid. Oplossing: snelheid = afstand : tijd = 5 400 m : 900 s = 6 m/s.",[["5400","5 400"],["900"],["afstand : tijd","afstand/tijd","afstand gedeeld door tijd",":"],["6 m/s","6m/s"]]);
+O(1,"onderz","Wat is het verschil tussen een hypothese en een besluit?","Een hypothese is wat je verwacht dat er zal gebeuren, opgesteld voor je het experiment uitvoert. Een besluit is het antwoord op de onderzoeksvraag na het experiment, op basis van je metingen.",[["verwacht","denk","voorspel"],["voor","vooraf"],["antwoord"],["onderzoeksvraag"]]);
+O(1,"onderz","Waarom herhaal je een experiment?","Om toevallige meetfouten op te sporen en een betrouwbaarder of nauwkeuriger resultaat te krijgen.",[["fout"],["betrouwbaar","nauwkeurig"]]);
+/* thema 2 */
+O(2,"bewerkt","Wat is het verschil tussen bewerkte en onbewerkte voedingsmiddelen?","Onbewerkte voedingsmiddelen bevatten alleen van nature voorkomende voedingsstoffen. Bij bewerkte voedingsmiddelen worden er extra stoffen toegevoegd of voedingsstoffen verwijderd.",[["natuur","van nature","natuurlijk"],["toegevoegd","toevoeg"],["verwijder"]]);
+O(2,"bewerkt","Geef twee voorbeelden van bewerkte voedingsmiddelen en leg uit wat er bewerkt werd.","Groenten in conserven: er zijn bewaar- en smaakstoffen toegevoegd. Witte rijst: de vezels zijn verwijderd.",[["toegevoegd","toevoeg"],["verwijder"],["bewaar","smaak","suiker","zout","vitamine","vezel","vet"]]);
+O(2,"bewerkt","Is bewerkt voedsel altijd ongezond? Verklaar met een voorbeeld.","Nee. De mate waarin voedingsmiddelen bewerkt zijn, verschilt. Bruin brood, volkorenpasta en tofu zijn bewerkt maar toch gezond. Sterk bewerkte voeding met veel extra suiker, zout of vet, zoals chips, is ongezond.",[["nee"],["mate","hoeveelheid","soort","sterk"],["bruin brood","volkoren","tofu","yoghurt"]]);
+O(2,"bewerkt","Waarom is snoepgoed niet gezond, ook al worden er soms vitamines aan toegevoegd?","Snoep is sterk bewerkt en bevat veel suiker. Een paar toegevoegde vitamines maken dat niet goed: snoep blijft in de restgroep.",[["bewerkt"],["suiker"],["restgroep","ongezond"]]);
+O(2,"stoffen","Noem de groepen voedingsstoffen en geef bij elke groep een voorbeeld.","Bouwstoffen: water en eiwitten. Brandstoffen: koolhydraten en vetten. Beschermstoffen: vitamines en mineralen. Daarnaast zijn er nog vezels.",[["bouwstof"],["brandstof"],["beschermstof"],["vezel"]]);
+O(2,"stoffen","Wat is de functie van bouwstoffen, brandstoffen en beschermstoffen?","Bouwstoffen zorgen voor de opbouw en het herstel van je lichaam. Brandstoffen leveren energie. Beschermstoffen zorgen ervoor dat je lichaam goed werkt en beschermen het.",[["opbouw","herstel","bouwen","groei"],["energie"],["bescherm","goed werkt","gezond"]]);
+O(2,"stoffen","Waarom kun je bruin brood een 'superfood' noemen?","Bruin brood bevat veel verschillende voedingsstoffen: eiwitten, mineralen, vezels en vitamines.",[["vezel"],["eiwit"],["mineral"],["vitamine"]]);
+O(2,"stoffen","Verklaar met de voedingsstoffen: een appel is gezonder dan appelsap, en zilvervliesrijst is gezonder dan witte rijst.","Een appel en zilvervliesrijst bevatten meer vezels. Bij appelsap en witte rijst zijn de vezels grotendeels verdwenen of verwijderd.",[["vezel"],["meer","verwijder","verdwenen","minder"]]);
+O(2,"stoffen","Waarom zijn kikkererwten een volwaardige vleesvervanger? En waarom zijn melkproducten belangrijk?","Kikkererwten bevatten veel eiwitten, net als vlees. Melkproducten leveren calcium, een mineraal voor sterke botten en tanden.",[["eiwit"],["calcium"]]);
+O(2,"stoffen","Geef een voorbeeld van een voedingsmiddel waaraan een stof werd toegevoegd. Noem de stof en de functie ervan.","Bijvoorbeeld gevitamineerde melk: er werden vitamines toegevoegd, een beschermstof die je lichaam goed laat werken. Of een energiedrank met suiker: een brandstof die energie levert.",[["vitamine","suiker","eiwit","vezel"],["beschermstof","brandstof","bouwstof","vertering","energie"]]);
+O(2,"etiket","Hoe bepaal je de hoeveelheid zetmeel met een voedingsetiket? Bereken het voor koekjes met 65,6 g koolhydraten, waarvan 39,9 g suikers.","m(zetmeel) = m(koolhydraten) − m(suikers) = 65,6 g − 39,9 g = 25,7 g.",[["koolhydraten"],["suiker"],["−","-","min","aftrek"],["25,7","25.7"]]);
+O(2,"etiket","Een glas chocolademelk bevat 26 g suiker. Een klontje suiker weegt 3 g. Hoeveel klontjes suiker zijn dat? Toon je berekening.","Aantal klontjes = m(suiker) : m(klontje) = 26 g : 3 g = 8,67, afgerond 9 klontjes.",[["26"],["3"],[":","gedeeld","/","delen"],["9"]]);
+O(2,"etiket","Waarom zou je denken dat een Kinder Bueno gezond is, en waarom hoort hij toch bij de restgroep?","Op de verpakking staan een glas melk en hazelnoten, en de portie lijkt klein. Toch is het een sterk bewerkt product met veel suiker en vet, dus hoort het bij de restgroep.",[["melk","hazelnoot","noten","verpakking"],["bewerkt"],["suiker"],["vet"]]);
+O(2,"etiket","Waarom moet je goed opletten met de portiegrootte op een etiket?","De portie is meestal een stuk kleiner dan je zou denken, bv. 28 g chips of 30 g ontbijtgranen. Eet je meer, dan krijg je ook meer suiker, vet en zout binnen dan er per portie staat.",[["kleiner","klein"],["meer"]]);
+O(2,"driehoek","Noem de drie uitgangspunten van de voedingsdriehoek. Wat drink je bovendien best?","Eet in verhouding meer plantaardige dan dierlijke voeding. Vermijd sterk bewerkte voeding zo veel mogelijk. Verspil geen voeding en matig je consumptie. Drink bovendien vooral water.",[["plantaardig"],["bewerkt"],["verspil"],["matig"],["water"]]);
+O(2,"driehoek","Wat betekent de rode cirkel in de voedingsdriehoek? Geef drie voorbeelden.","De rode cirkel is de restgroep: die voedingsmiddelen heb je niet nodig en eet je zo weinig mogelijk. Bijvoorbeeld snoep, chips, frisdrank, frietjes, koekjes of alcohol.",[["restgroep"],["zo weinig mogelijk","weinig","niet nodig"],["snoep","chips","frisdrank","cola","friet","koek","alcohol","wijn","taart","pizza","salami"]]);
+O(2,"driehoek","Beschrijf de twee kenmerken van een gezonde levensstijl.","Een gezonde levensstijl is gezonde voeding en voldoende beweging. De energie die je opneemt uit eten en drinken is in evenwicht met de energie die je verbruikt door verbranding en beweging. Gezonde voeding betekent: gevarieerd, vooral onbewerkt, veel groenten en fruit en voldoende water.",[["voeding"],["beweg"],["energie"],["evenwicht","balans","gelijk"],["groente","fruit","onbewerkt","water","variatie"]]);
+O(2,"driehoek","Wat is de Nutri-Score en hoe wordt die bepaald?","De Nutri-Score is een visuele weergave van de voedingswaardetabel met een kleur en een letter (A tot E). Positieve eigenschappen (eiwitten, vezels, fruit, groenten en noten) worden gekoppeld aan negatieve eigenschappen (energie, suikers, verzadigde vetten en zout). A (donkergroen) is het gezondst, E (rood) het minst gezond.",[["kleur"],["letter"],["eiwit","vezel","fruit","groente","noten"],["suiker","zout","verzadigd","energie"]]);
+O(2,"driehoek","Waarom wordt aanbevolen om minstens 150 minuten per week te bewegen?","Bewegen helpt om energie (calorieën) te verbranden en overgewicht te voorkomen. Het verbetert je conditie en vermindert het risico op hart- en vaatziekten.",[["verbrand","calorie","energie"],["overgewicht","gewicht"],["conditie"],["hart","ziekte","risico"]]);
+O(2,"driehoek","Wat is de bewegingsdriehoek en wat vraagt een gezonde levensstijl volgens die driehoek?","De bewegingsdriehoek is een hulpmiddel om meer te bewegen. Een gezonde levensstijl vraagt een gezonde mix van bewegen, staan en zitten, bv. elke dag bewegen en elke 30 minuten even rechtstaan.",[["meer bewegen","hulpmiddel","tool"],["bewegen"],["staan"],["zitten"]]);
+O(2,"keuzes","Waarom sla je het ontbijt beter niet over?","Je hebt energie nodig om de dag goed te starten. Na de nacht heeft je lichaam brandstof nodig.",[["energie"],["dag","start","ochtend"]]);
+O(2,"keuzes","Amelia maakt zich klaar voor de voetbaltraining. Wat eet en drinkt ze best, en wat vermijdt ze? Verklaar.","Ze eet best koolhydraatrijk voedsel zoals pasta of een banaan, want koolhydraten leveren energie. Ze drinkt water. Ze vermijdt vettig voedsel, want dat ligt zwaar op de maag.",[["koolhydra","pasta","banaan"],["energie"],["water"],["vet"]]);
+O(2,"keuzes","Geef drie manieren om een fastfoodmaaltijd (hamburger, frietjes en cola) gezonder te maken.","Drink water in plaats van cola. Neem een salade of groenten in plaats van frietjes. Kies volkorenbrood in plaats van wit brood.",[["water"],["salade","groente"],["volkoren","bruin"]]);
+O(2,"keuzes","Zijn lightproducten en cola zero altijd gezond? Verklaar.","Nee. Bij lightproducten wordt het vet soms vervangen door andere stoffen zoals suiker. In cola zero zit geen suiker maar zoetstoffen, waardoor je zin in zoet blijft houden. Het blijven bewerkte producten.",[["nee"],["vervang"],["suiker","zoetstof"],["bewerkt","zoet"]]);
+O(2,"keuzes","Waarom is een zelfgemaakte spaghettisaus beter dan een bereide saus uit de winkel?","In een verse saus zitten geen extra bewaar- en smaakstoffen en minder zout. Je kunt zelf meer groenten toevoegen.",[["bewaar","smaak"],["zout"],["groente"]]);
+/* thema 3 */
+O(3,"groei","Leg met je eigen woorden uit wat de verdubbelingstijd is.","Als een eencellig micro-organisme voldoende voeding krijgt, groeit de cel eerst en deelt ze zich daarna in tweeën. De tijdsduur waarin dat gebeurt, noemen we de verdubbelingstijd.",[["voeding"],["groei"],["deel","deling","tweeen","twee"],["tijd"]]);
+O(3,"groei","Waarvan hangt de verdubbelingstijd af? Hoe lang is ze bij de meeste bacteriën?","Ze hangt sterk af van de soort micro-organisme en van de groeicondities. De meeste bacteriën hebben een verdubbelingstijd van één tot drie uur. Sommige delen al na tien minuten, andere doen er enkele dagen over.",[["soort"],["groeicondities","omstandigheden","condities"],["uur","1 tot 3","een tot drie"]]);
+O(3,"groei","E. coli heeft een verdubbelingstijd van 20 minuten. Je start met één bacterie. Hoeveel bacteriën zijn er na 2 uur? Toon je berekening.","2 h = 120 min. Aantal delingen = 120 min : 20 min = 6. Aantal bacteriën = 2⁶ = 64.",[["120"],["6"],["2⁶","2^6","2 tot de 6","2x2","macht"],["64"]]);
+O(3,"groei","Beschrijf het verloop van de grafiek van het aantal micro-organismen in functie van de tijd. Hoe noem je dat type groei?","In het begin stijgt het aantal micro-organismen maar traag. Vanaf een bepaald tijdstip stijgt het aantal zeer sterk. Dat noemen we exponentiële groei.",[["traag","langzaam","weinig"],["sterk","snel"],["exponenti"]]);
+O(3,"groei","Waarom is het verband tussen de tijd en het aantal micro-organismen niet recht evenredig?","Het aantal verdubbelt telkens in dezelfde tijd. Er komt dus niet telkens evenveel bij. De grafiek is geen halfrechte uit de oorsprong maar een kromme die steeds steiler wordt: een ander verband (exponentiële groei).",[["verdubbel"],["geen rechte","geen halfrechte","kromme","niet recht"],["exponenti","ander verband"]]);
+O(3,"micro","Hoe noem je de twee lenzen van een microscoop? Hoe bereken je de totale vergroting? Geef een voorbeeld.","De bovenste lens is het oculair, de onderste lens het objectief. Totale vergroting = vergroting van het oculair × vergroting van het objectief, bv. 10 × 40 = 400.",[["oculair"],["objectief"],["×"," x ","keer","maal","vermenigvuldig","*"],["400","100","40"]]);
+O(3,"micro","Een micro-organisme is 0,010 mm groot. Je bekijkt het met een oculair van 10× en een objectief van 40×. Hoe groot zie je het? Toon je berekening.","Vergroting = 10 × 40 = 400. Waargenomen grootte = 0,010 mm × 400 = 4 mm.",[["400"],["0,010","0,01"],["4 mm","4mm"]]);
+O(3,"micro","Beschrijf in de juiste volgorde de stappen om een preparaat onder de microscoop te bekijken.","1 Voorwerpstafel omlaag en lamp aan. 2 Preparaat op de voorwerpstafel leggen en vastklemmen. 3 Objectief met de laagste vergroting kiezen. 4 Grove instelschroef tot 1 mm van de voorwerpslens draaien. 5 In de ooglens kijken en met de grove instelschroef scherpstellen. 6 Fijne instelschroef gebruiken voor optimale scherpte.",[["lamp"],["klem"],["laagste"],["grove"],["1 mm","1mm"],["fijne"]]);
+O(3,"omstand","Bij welke omstandigheden zijn de groeisnelheid en delingssnelheid van micro-organismen het hoogst?","Bij een temperatuur van ongeveer 40 °C, de aanwezigheid van vocht, de aanwezigheid van voeding en de aan- of afwezigheid van zuurstofgas (afhankelijk van de soort).",[["40"],["vocht","water"],["voeding","voedsel"],["zuurstof"]]);
+O(3,"omstand","Wat gebeurt er als je micro-organismen op een voedingsbodem legt? Wat bedoelt men met 'op kweek zetten'?","Ze groeien en delen zich, zodat er kolonies ontstaan. Op kweek zetten betekent dat je micro-organismen voeding geeft en in ideale omstandigheden bewaart, zodat ze zich vermenigvuldigen.",[["groei"],["deel","deling","vermenigvuldig"],["voeding"],["ideale","gunstige","omstandigheden"]]);
+O(3,"omstand","Verklaar waarom het aantal micro-organismen vermindert als je tapijten reinigt met een stoomreiniger en als je 's ochtends je bed verlucht.","Stoomreiniger: de hoge temperatuur van de stoom doodt de micro-organismen. Bed verluchten: het bed droogt en koelt af. Zonder vocht en bij een lagere temperatuur groeien micro-organismen minder goed.",[["hoge temperatuur","heet","hitte","warm"],["dood","vernietig"],["droog","vocht"],["afkoel","koel","lagere temperatuur","temperatuur daalt"]]);
+O(3,"omstand","Verklaar waarom handen wassen met zeep en papieren zakdoekjes gebruiken het aantal micro-organismen doen dalen.","Met zeep verwijder je de micro-organismen van je handen. Een papieren zakdoekje gebruik je maar één keer en gooi je weg, zodat je de micro-organismen niet verder verspreidt.",[["verwijder","weg","spoel"],["een keer","1 keer","eenmalig","weggooi","weg te gooien","gooit"],["verspreid","besmet"]]);
+O(3,"omstand","Wanneer vermenigvuldigen micro-organismen zich het snelst: op droge winterdagen of op vochtige zomerdagen? Verklaar. Hoe bewaar je brood daarom best?","Op vochtige zomerdagen, want dan is het warm en is er veel vocht: gunstige omstandigheden. Brood bewaar je daarom best koel en droog om beschimmeling te voorkomen.",[["vochtig","vocht"],["warm","zomer","temperatuur"],["koel"],["droog"]]);
+O(3,"effect","Geef twee positieve en twee negatieve effecten van micro-organismen.","Positief: brood luchtig maken, wijn of bier maken, yoghurt maken, water zuiveren met actief slib. Negatief: brood dat beschimmelt, een appel die rot, gaatjes in je tanden, schimmel in de badkamer.",[["brood luchtig","rijzen","wijn","bier","yoghurt","zuiver","kaas"],["schimmel","rot","tand","bederf","ziek"]]);
+O(3,"effect","Noem drie bewaartechnieken en de ongunstige omgevingsfactor voor micro-organismen bij elke techniek.","Diepvriezen: lage temperatuur. Vacuüm verpakken of in olie leggen: geen zuurstofgas. Drogen of pekelen: geen vocht. Inmaken in azijn: zure omgeving.",[["diepvri","koelkast","koel"],["temperatuur","koud","koude"],["vacuum","olie"],["zuurstof"],["drog","pekel","zout"],["vocht","water"]]);
+O(3,"effect","Na de houdbaarheidsdatum kan de verpakking van voedsel 'bol' komen te staan. Verklaar.","Micro-organismen in het voedsel groeien en breken voedingsstoffen (bv. suikers) af. Daarbij vormen ze gassen, waardoor de verpakking opzwelt.",[["micro","bacterie"],["voedingsstof","suiker","afbre"],["gas"]]);
+O(3,"effect","Waarom kunnen gedroogde worst, vacuüm verpakte komkommer en ingemaakte wortelen langer bewaard worden?","Gedroogde worst: er is geen vocht. Vacuüm verpakte komkommer: er is geen zuurstofgas. Ingemaakte wortelen: de zure omgeving (lage pH) remt de groei van bacteriën en schimmels.",[["vocht","water","droog"],["zuurstof"],["zure","zuur","azijn","ph"]]);
+O(3,"effect","Wat is volgens het weetje over inmaken de meest efficiënte manier om schadelijke micro-organismen te slim af te zijn? Verklaar.","Het voedsel drogen. Zo ontneem je de micro-organismen het water dat ze nodig hebben om te overleven.",[["drog"],["water","vocht"],["overleven","nodig"]]);
+function openQ(o){return{type:"open",topic:o.topic,instr:"Beantwoord de vraag in je eigen woorden, zoals op het examen.",qtext:o.q,ans:o.a,kw:o.kw,hint:[]}}
 /*EXPORT*/
 
 /* =========================================================
@@ -961,6 +1053,7 @@ function genTopic(t,sub){if(t==="conv")return convQ(sub||pick(CONV));return TOPI
 const kindOf=m=>MODES[m].kind||"topic";
 function gen(){
  const M=MODES[st.mode],k=kindOf(st.mode);
+ if(k==="open")return openQ(st.plan[st.i-1]);
  if(k==="exam")return genTopic(st.plan[st.i-1]);
  if(k==="mix")return genTopic(pick(M.topics));
  return genTopic(M.topic,M.sub);
@@ -990,22 +1083,25 @@ function buildMenu(){
   const h=document.createElement("h2");h.className="grp";h.textContent=g[0];box.appendChild(h);
   const grid=document.createElement("div");grid.className="modes";g[1].forEach(id=>grid.appendChild(modeBtn(id)));box.appendChild(grid);
  });
- const be=$("bigexam");be.innerHTML="";be.appendChild(modeBtn("exam"));
+ const be=$("bigexam");be.innerHTML="";be.appendChild(modeBtn("exam"));be.appendChild(modeBtn("openall"));
 }
 $("tabs").addEventListener("keydown",e=>{
  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
  e.preventDefault();tab=(tab+(e.key==="ArrowRight"?0:-2)+3)%3+1;store("stem-tab",tab);buildMenu();const f=$("tab"+tab);if(f)f.focus();
 });
 function start(m){
- const ex=kindOf(m)==="exam",plan=ex?shuf(MODES[m].plan()):null;
- st={mode:m,i:0,total:ex?plan.length:10,lives:3,score:0,streak:0,right:0,best:0,tp:{},seen:new Set(),plan};
+ const k=kindOf(m),M=MODES[m];let plan=null;
+ if(k==="exam")plan=shuf(M.plan());
+ if(k==="open"){const per=Math.round(M.n/M.th.length);plan=shuf(M.th.flatMap(t=>sample(OPEN.filter(o=>o.th===t),per)))}
+ st={mode:m,i:0,total:plan?plan.length:10,lives:3,score:0,streak:0,right:0,best:0,tp:{},seen:new Set(),plan};
  show("game");nextQ();
 }
-const over=()=>st.i>=st.total||(kindOf(st.mode)!=="exam"&&st.lives<1);
+const noLives=m=>["exam","open"].includes(kindOf(m));
+const over=()=>st.i>=st.total||(!noLives(st.mode)&&st.lives<1);
 function hud(){
- const ex=kindOf(st.mode)==="exam";
- $("lives").textContent=ex?"Proefexamen":"♥".repeat(Math.max(st.lives,0))+"♡".repeat(3-Math.max(st.lives,0));
- $("lives").setAttribute("aria-label",ex?"Proefexamen":st.lives+" levens");
+ const k=kindOf(st.mode),lab=k==="exam"?"Proefexamen":k==="open"?"Open vragen":"";
+ $("lives").textContent=lab||"♥".repeat(Math.max(st.lives,0))+"♡".repeat(3-Math.max(st.lives,0));
+ $("lives").setAttribute("aria-label",lab||st.lives+" levens");
  $("qn").textContent="Vraag "+st.i+" van "+st.total;
  $("score").textContent=st.score+" punten";
  $("fill").style.width=((st.done?st.i:st.i-1)/st.total*100)+"%";
@@ -1015,9 +1111,17 @@ function render(q){
  if(q.ctx)c+="<p>"+esc(q.ctx)+"</p>";
  if(q.html)c+='<div class="vis">'+q.html+"</div>";
  $("ctx").innerHTML=c;$("ctx").classList.toggle("hidden",!c);
- const qt=q.type==="mc"?q.qtext:q.show;
+ const qt=q.type==="mc"||q.type==="open"?q.qtext:q.show;
  $("qt").textContent=qt||"";$("qt").classList.toggle("hidden",!qt);
- const eq=$("eq"),op=$("opts");
+ const eq=$("eq"),op=$("opts"),oa=$("oa");
+ $("model").classList.add("hidden");$("grade").classList.add("hidden");
+ oa.classList.toggle("hidden",q.type!=="open");
+ $("check").textContent=q.type==="open"?"Toon modelantwoord":"Controleer";
+ $("ctl").classList.remove("hidden");$("hintbtn").classList.toggle("hidden",q.type==="open");
+ if(q.type==="open"){
+  eq.innerHTML="";eq.classList.add("hidden");op.className="opts hidden";op.innerHTML="";
+  oa.value="";oa.readOnly=false;return;
+ }
  if(q.type==="mc"){
   eq.innerHTML="";eq.classList.add("hidden");
   if(q.svgOpts)q.corTxt="grafiek "+"ABCD"[q.opts.indexOf(q.cor)]+", "+q.corDesc;
@@ -1046,7 +1150,7 @@ function nextQ(){
  ["hint","fb","nextrow"].forEach(x=>$(x).classList.add("hidden"));
  $("check").disabled=false;$("hintbtn").disabled=!q.hint.length;
  hud();
- const f=q.type==="mc"?$("opts").querySelector(".opt"):$("a0");
+ const f=q.type==="mc"?$("opts").querySelector(".opt"):q.type==="open"?$("oa"):$("a0");
  if(f)f.focus({preventScroll:true});
  $("game").scrollIntoView({block:"start"});
 }
@@ -1065,6 +1169,7 @@ function select(i){
 function check(){
  if(st.done)return;
  const q=st.q;let ok,near=false;
+ if(q.type==="open")return reveal();
  if(q.type==="mc"){
   if(st.sel==null){fb("bad","Kies eerst een antwoord.");return}
   ok=q.opts[st.sel]===q.cor;
@@ -1104,13 +1209,42 @@ function check(){
  hud();$("nextrow").classList.remove("hidden");
  $("next").textContent=over()?"Resultaat":"Volgende";$("next").focus({preventScroll:true});
 }
+function kwLabel(g,ans){
+ const words=ans.split(/[\s,.;:()!?]+/).filter(Boolean);
+ for(const w of g){const n=norm(w).trim();if(n.length<3||n.includes(" "))continue;const h=words.find(x=>norm(x).startsWith(n))||words.find(x=>norm(x).includes(n));if(h)return h.toLowerCase()}
+ return g[0];
+}
+function reveal(){
+ const q=st.q,a=$("oa").value.trim();
+ if(!a){fb("bad","Schrijf eerst je antwoord. Weet je het niet zeker? Typ dan wat je denkt.");return}
+ st.done=true;$("check").disabled=true;$("oa").readOnly=true;$("fb").classList.add("hidden");$("ctl").classList.add("hidden");
+ const na=norm(a),hit=q.kw.map(g=>g.some(w=>na.includes(norm(w)))),n=hit.filter(Boolean).length;
+ const m=$("model");
+ m.innerHTML="<b>Modelantwoord</b><p>"+esc(q.ans)+"</p><p class=\"mute\">Kernwoorden in jouw antwoord:</p><div class=\"kw\">"+
+  q.kw.map((g,i)=>'<span class="'+(hit[i]?"y":"n")+'">'+(hit[i]?"✓ ":"✗ ")+esc(kwLabel(g,q.ans))+"</span>").join("")+
+  "</div><p>Je gebruikte "+n+" van de "+q.kw.length+" kernwoorden. Vergelijk je antwoord met het modelantwoord en beoordeel jezelf eerlijk.</p>";
+ m.classList.remove("hidden");$("grade").classList.remove("hidden");
+ const g=$("grade").querySelector("button");if(g)g.focus({preventScroll:true});
+}
+$("grade").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-g]");if(!b||!st.q||st.q.type!=="open"||!$("nextrow").classList.contains("hidden"))return;
+ const g=+b.dataset.g,q=st.q,tp=st.tp[q.topic]||(st.tp[q.topic]={r:0,n:0});
+ tp.n++;tp.r+=g;st.right+=g;
+ if(g===1){st.streak++;st.best=Math.max(st.best,st.streak)}else st.streak=0;
+ const p=Math.round(10*g);st.score+=p;
+ $("grade").classList.add("hidden");
+ fb(g>0?"ok":"bad",g===1?"Goed zo! +10 punten.":g>0?"Bijna! +5 punten. Let op de kernwoorden die je miste.":"Geen punten. Lees het modelantwoord nog eens goed en probeer het later opnieuw.");
+ hud();$("nextrow").classList.remove("hidden");
+ $("next").textContent=over()?"Resultaat":"Volgende";$("next").focus({preventScroll:true});
+});
+$("oa").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();check()}});
 function finish(){
- const k=kindOf(st.mode),ex=k==="exam",old=rec(st.mode),nw=st.score>old;
+ const k=kindOf(st.mode),ex=noLives(st.mode),old=rec(st.mode),nw=st.score>old;
  if(nw)rec(st.mode,st.score);
  show("end");$("fill").style.width="100%";
  const n=st.i,pct=Math.round(st.right/n*100);
  $("endmsg").textContent=ex?MODES[st.mode].t+" voltooid":st.lives<1?"Geen levens meer":"Ronde voltooid";
- $("endscore").textContent=ex?st.right+" / "+st.total:st.score+" punten";
+ $("endscore").textContent=ex?fmt(st.right)+" / "+st.total:st.score+" punten";
  let t=(ex?pct+"% juist en "+st.score+" punten. ":st.right+" van "+n+" juist. ")+"Langste reeks: "+st.best+". "+(nw&&st.score>0?"Nieuw record! ":"");
  const tps=Object.keys(TOPICS).filter(x=>st.tp[x]);
  if(k!=="topic"){
@@ -1120,7 +1254,7 @@ function finish(){
  $("endtxt").textContent=t;
  const sum=$("sum");
  if(k!=="topic"&&tps.length){
-  sum.innerHTML=tps.map(x=>{const o=st.tp[x];return "<div><span>"+esc(TOPICS[x].n)+(st.mode==="exam"?" (thema "+TOPICS[x].th+")":"")+"</span><span>"+o.r+" / "+o.n+'</span><span class="b"><i style="width:'+Math.round(o.r/o.n*100)+'%"></i></span></div>'}).join("");
+  sum.innerHTML=tps.map(x=>{const o=st.tp[x];return "<div><span>"+esc(TOPICS[x].n)+(st.mode==="exam"||st.mode==="openall"?" (thema "+TOPICS[x].th+")":"")+"</span><span>"+fmt(o.r)+" / "+o.n+'</span><span class="b"><i style="width:'+Math.round(o.r/o.n*100)+'%"></i></span></div>'}).join("");
   sum.classList.remove("hidden");
  }else sum.classList.add("hidden");
 }
