@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STEM examens oefeningen</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--ink:#14213d;--mute:#586478;--line:#d5dce6;--yel:#f2c230;--onyel:#14213d;--teal:#14877b;--red:#c63d4f;--okbg:#e2f4f1;--badbg:#fbe6e9;--tick:#14213d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1624;--card:#18223a;--ink:#eef2f8;--mute:#9aa7bd;--line:#2c3a58;--teal:#3cc4b4;--red:#ff7a8c;--okbg:#12342f;--badbg:#3b1d25;--tick:#9aa7bd;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1624;--card:#18223a;--ink:#eef2f8;--mute:#9aa7bd;--line:#2c3a58;--teal:#3cc4b4;--red:#ff7a8c;--okbg:#12342f;--badbg:#3b1d25;--tick:#9aa7bd;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,"Segoe UI",Arial,sans-serif;line-height:1.45}
+main{max-width:680px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:2.1rem;font-weight:800;margin:6px 0 6px;letter-spacing:-.02em;line-height:1.1}
+h2.grp{font-size:1.05rem;font-weight:800;margin:22px 0 0}
+p{margin:0 0 10px}.mute{color:var(--mute)}.hidden{display:none!important}
+.ruler{position:relative;height:30px;border:2px solid var(--ink);border-radius:4px;background:var(--card);overflow:hidden;margin-bottom:14px}
+.ruler i{position:absolute;inset:0 auto 0 0;width:0;background:var(--yel);transition:width .4s}
+.ruler::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--tick) 0 2px,transparent 2px 10%) bottom/100% 55% no-repeat,repeating-linear-gradient(90deg,var(--tick) 0 1px,transparent 1px 2%) bottom/100% 28% no-repeat}
+button{font:inherit;color:inherit}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}
+.tab{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 6px;cursor:pointer;text-align:center;min-height:60px}
+.tab b{display:block;font-size:1.1rem}.tab span{display:block;font-size:.8rem;color:var(--mute);line-height:1.2}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tab[aria-selected="true"] span{color:var(--bg);opacity:.85}
+.modes{display:grid;gap:10px;margin-top:10px}
+.mode{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;min-height:58px}
+.mode:hover,.mode:focus-visible{border-color:var(--ink)}
+.mode b{display:block;font-size:1.08rem}.mode span{color:var(--mute);font-size:.92rem}
+.mode em{font-style:normal;font-weight:700;font-size:.85rem;color:var(--mute);white-space:nowrap;text-align:right}
+.mode.exam{border-color:var(--ink);background:var(--yel);color:var(--onyel)}
+.mode.exam span,.mode.exam em{color:var(--onyel)}
+.hud{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px;font-weight:700}
+.q{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:18px}
+.ctx{margin:10px 0 0}.ctx p{margin:0 0 10px;font-size:1.05rem}
+.vis{overflow-x:auto;margin:4px 0 8px}
+.qt{font-size:1.25rem;font-weight:700;line-height:1.35;margin:10px 0 0}
+.eqrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:1.3rem;font-weight:700;margin:12px 0 4px}
+.in{font:inherit;font-weight:700;width:7.2em;padding:9px 10px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+.in.sm{width:5.2em}.in.xs{width:3.6em}
+.in.ok{border-color:var(--teal);background:var(--okbg)}.in.no{border-color:var(--red);background:var(--badbg)}
+.sg{min-width:40px;min-height:40px;border:2px solid var(--line);border-radius:8px;background:var(--card);font-weight:800;cursor:pointer}
+input:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts.svg{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 14px;min-height:50px;cursor:pointer;font-weight:600;font-size:1.03rem}
+.opt:hover{border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt .on{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;font-size:.8rem;font-weight:800;margin-right:12px;opacity:.75}
+.opts.svg .opt{flex-direction:column;align-items:stretch;padding:8px}
+.opt svg{display:block;width:100%;height:auto}
+.opt .ol{display:block;text-align:center;font-weight:700;margin-top:4px}
+.opt.sel{border-color:var(--ink);background:var(--yel);color:var(--onyel)}
+.opt.ok{border-color:var(--teal);background:var(--okbg);color:var(--ink)}
+.opt.no{border-color:var(--red);background:var(--badbg);color:var(--ink)}
+.dt{border-collapse:collapse;min-width:240px}
+.dt th,.dt td{border:2px solid var(--ink);padding:7px 14px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.dt th{background:var(--ink);color:var(--bg);text-align:center;font-weight:700}
+.dt.lbl td:first-child{text-align:left}
+.dt td.blank{background:var(--yel);color:var(--onyel);text-align:center;font-weight:800}
+.dt.lbl th,.dt.lbl td{padding:6px 8px;font-size:.95rem}
+@media (max-width:420px){.dt.lbl{min-width:0}.dt.lbl th,.dt.lbl td{padding:5px 4px;font-size:.8rem}.q{padding:12px}}
+.minibig{color:var(--ink)}.minibig svg{display:block;width:230px;max-width:100%;height:auto}
+.graph{width:100%;max-width:440px;height:auto;display:block}
+.graph .gl{stroke:var(--line);stroke-width:1}
+.graph .ax,.mini .ax{stroke:currentColor;stroke-width:2;fill:none}
+.graph{color:var(--ink)}
+.graph .ah{fill:var(--ink)}
+.graph text{fill:var(--mute);font-size:11px;font-family:inherit}
+.graph .lab{fill:var(--ink);font-weight:700;font-size:12px}
+.graph .ln,.mini .ln{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round}
+.graph .pt{fill:var(--ink)}
+.mini text{fill:currentColor;font-size:11px;font-weight:700}
+.btn{background:var(--yel);color:var(--onyel);border:2px solid var(--ink);border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);font-weight:700}
+.btn:disabled{opacity:.5;cursor:default}
+.acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.fb{margin-top:16px;padding:12px 14px;border-radius:10px;font-weight:600}
+.fb.ok{background:var(--okbg);border-left:6px solid var(--teal)}.fb.bad{background:var(--badbg);border-left:6px solid var(--red)}
+.hint{margin-top:14px;padding:10px 14px;border:2px dashed var(--line);border-radius:10px;color:var(--mute)}.hint p:last-child{margin:0}
+.lad{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.lad span{padding:4px 9px;border:1px solid var(--line);border-radius:6px;font-weight:700}
+.lad span.on{background:var(--yel);color:var(--onyel);border-color:var(--ink)}
+.final{text-align:center}.final .big{font-size:3rem;font-weight:800}
+.sum{text-align:left;margin:16px 0 4px}
+.sum div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-bottom:10px;font-weight:600}
+.sum .b{grid-column:1/-1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.sum .b i{display:block;height:100%;background:var(--teal)}
+@media (max-width:420px){.opts.svg{gap:6px}.opt .on{margin-right:8px}.tab b{font-size:1rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="ruler" aria-hidden="true"><i id="fill"></i></div>
+
+<section id="menu">
+  <h1>STEM examens oefeningen</h1>
+  <p class="mute">Kies een thema en oefen per onderwerp. Een ronde heeft 10 vragen en 3 levens. Een proefexamen heeft geen levens en toont op het einde per onderwerp hoe je scoorde.</p>
+  <div class="tabs" role="tablist" aria-label="Thema's" id="tabs"></div>
+  <div id="modes" role="tabpanel"></div>
+  <h2 class="grp">Groot examen</h2>
+  <div class="modes" id="bigexam"></div>
+  <p class="mute" style="margin-top:18px">Je mag een komma of een punt gebruiken als decimaal teken. Bij meerkeuzevragen kun je ook de toetsen 1 tot 4 gebruiken.</p>
+</section>
+
+<section id="game" class="hidden">
+  <div class="hud"><span id="lives"></span><span id="qn"></span><span id="score"></span></div>
+  <div class="q">
+    <div class="mute" id="instr"></div>
+    <div class="ctx hidden" id="ctx"></div>
+    <div class="qt hidden" id="qt"></div>
+    <div class="eqrow" id="eq"></div>
+    <div class="opts hidden" id="opts"></div>
+    <div class="acts"><button class="btn" id="check">Controleer</button><button class="btn ghost" id="hintbtn">Hint</button></div>
+    <div class="hint hidden" id="hint"></div>
+    <div class="fb hidden" id="fb" role="status"></div>
+    <div class="acts hidden" id="nextrow"><button class="btn" id="next">Volgende</button></div>
+  </div>
+  <div class="acts"><button class="btn ghost" id="quit">Stoppen</button></div>
+</section>
+
+<section id="end" class="hidden final">
+  <div class="q">
+    <div class="mute" id="endmsg"></div>
+    <div class="big" id="endscore"></div>
+    <p id="endtxt"></p>
+    <div class="sum hidden" id="sum"></div>
+    <div class="acts" style="justify-content:center"><button class="btn" id="again">Nog eens</button><button class="btn ghost" id="tomenu">Menu</button></div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+"use strict";
+/* =========================================================
+   Hulpfuncties
+   ========================================================= */
+const L={km:3,hm:2,dam:1,m:0,dm:-1,cm:-2,mm:-3},K=Object.keys(L);
+const MU={kg:3,hg:2,dag:1,g:0,dg:-1,cg:-2,mg:-3},MK=Object.keys(MU);
+const $=i=>document.getElementById(i);
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[rand(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rand(0,i);const t=a[i];a[i]=a[j];a[j]=t}return a};
+const sample=(a,n)=>shuf(a).slice(0,n);
+const uniq=a=>a.filter((v,i)=>a.indexOf(v)===i);
+const clean=x=>parseFloat(Number(x).toPrecision(12));
+const sup=n=>String(n).replace(/./g,c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[c]||"⁻");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const fx=(v,d)=>v.toFixed(d).replace(".",",");
+function fmt(n){const p=String(clean(n)).split(".");let i=p[0];
+ if(i.replace("-","").length>=4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g," ");
+ return p[1]?i+","+p[1]:i}
+function sci(v){const s=clean(v).toExponential().split("e");return{c:+s[0],n:+s[1]}}
+function parse(s){s=String(s).replace(/[\s ]/g,"");
+ if(/^\d{1,3}(\.\d{3}){2,}$/.test(s))s=s.replace(/\./g,"");
+ s=s.replace(",",".").replace("−","-");
+ return /^-?\d*\.?\d+$/.test(s)?parseFloat(s):NaN}
+function rec(m,v){try{if(v==null)return +localStorage.getItem("om-"+m)||0;localStorage.setItem("om-"+m,v)}catch(e){return 0}}
+function store(k,v){try{if(v==null)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+/* meerkeuze: juiste antwoord + foute opties, door elkaar */
+function mc(topic,qtext,cor,wrong,expl,hint){
+ wrong=uniq(wrong).filter(w=>w!==cor).slice(0,3);
+ return{type:"mc",topic,instr:"Kies het juiste antwoord.",qtext,cor,opts:shuf([cor].concat(wrong)),expl,hint:hint?[hint]:[]};
+}
+/* meerkeuze met vaste volgorde van de opties */
+function mcf(topic,qtext,cor,opts,expl,hint){const q=mc(topic,qtext,cor,[],expl,hint);q.opts=opts.slice();return q}
+function tf(topic,stmt,ok,expl,hint){const q=mcf(topic,stmt,ok?"Juist":"Fout",["Juist","Fout"],expl,hint);q.instr="Is deze uitspraak juist of fout?";return q}
+function fromList(topic,list,hint){const t=pick(list);return mc(topic,t[0],t[1],t[2],t[3],t[4]||hint)}
+function num(topic,o){return Object.assign({type:"num",topic,instr:"Bereken.",hint:[]},o)}
+function tbl(head,rows,blank,cls){
+ return '<table class="dt'+(cls?" "+cls:"")+'"><thead><tr>'+head.map(h=>'<th scope="col">'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+
+  rows.map((r,i)=>'<tr>'+r.map((c,j)=>blank&&blank[0]===i&&blank[1]===j?'<td class="blank">?</td>':'<td>'+(typeof c==="number"?fmt(c):esc(c))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+}
+function graph(o){
+ const x0=52,y0=198,pw=250,ph=160,X=x=>(x0+x/o.xmax*pw).toFixed(1),Y=y=>(y0-y/o.ymax*ph).toFixed(1);
+ let s='<svg class="graph" viewBox="0 0 330 240" role="img" aria-label="'+esc(o.aria)+'">';
+ for(let x=o.xstep;x<=o.xmax+1e-9;x+=o.xstep)s+='<line class="gl" x1="'+X(x)+'" y1="'+y0+'" x2="'+X(x)+'" y2="'+(y0-ph)+'"/><text x="'+X(x)+'" y="'+(y0+16)+'" text-anchor="middle">'+fmt(x)+'</text>';
+ for(let y=o.ystep;y<=o.ymax+1e-9;y+=o.ystep)s+='<line class="gl" x1="'+x0+'" y1="'+Y(y)+'" x2="'+(x0+pw)+'" y2="'+Y(y)+'"/><text x="'+(x0-7)+'" y="'+(+Y(y)+4)+'" text-anchor="end">'+fmt(y)+'</text>';
+ s+='<text x="'+(x0-7)+'" y="'+(y0+16)+'" text-anchor="end">0</text>';
+ s+='<path class="ax" d="M'+x0+' '+y0+'H'+(x0+pw+14)+'M'+x0+' '+y0+'V'+(y0-ph-14)+'"/>';
+ s+='<path class="ah" d="M'+(x0+pw+22)+' '+y0+'l-10 -5v10z M'+x0+' '+(y0-ph-22)+'l-5 10h10z"/>';
+ s+='<text class="lab" x="'+(x0+pw+22)+'" y="'+(y0+34)+'" text-anchor="end">'+esc(o.xlab)+'</text>';
+ s+='<text class="lab" x="'+(x0+10)+'" y="'+(y0-ph-14)+'">'+esc(o.ylab)+'</text>';
+ s+=o.path?'<path class="ln" d="M'+o.path.map(p=>X(p[0])+' '+Y(p[1])).join("L")+'"/>':'<path class="ln" d="M'+X(0)+' '+Y(0)+'L'+X(o.lx)+' '+Y(o.ly)+'"/>';
+ o.pts.forEach(p=>{s+='<circle class="pt" cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4"/>'});
+ return s+'</svg>';
+}
+function curve(f){const p=[];for(let i=0;i<=40;i++){const x=i/40;p.push((16+x*88).toFixed(1)+" "+(76-f(x)*66).toFixed(1))}return "M"+p.join("L")}
+function mini(k){
+ let d;
+ if(k==="lin")d="M16 78L104 14";
+ else if(k==="off")d="M16 52L104 12";
+ else if(k==="dec")d="M16 16L104 72";
+ else if(k==="exp")d=curve(x=>(Math.pow(2,6*x)-1)/63);
+ else if(k==="sat")d=curve(x=>1-Math.pow(1-x,2.2));
+ else{const p=[];for(let i=0;i<=40;i++){const x=.15+i*(.85/40),y=.15/x;p.push((16+x*90).toFixed(1)+" "+(78-y*64).toFixed(1))}d="M"+p.join("L")}
+ return '<svg class="mini" viewBox="0 0 120 92" aria-hidden="true"><path class="ax" d="M16 82V4M12 78H116"/><path class="ln" d="'+d+'"/><text x="4" y="12">b</text><text x="108" y="91">a</text></svg>';
+}
+
+/* =========================================================
+   THEMA 1 - HET SPORTLAB
+   ========================================================= */
+/* ---------- omzettingen ---------- */
+const SH="Wetenschappelijke notatie: verschuif de komma tot er één cijfer van 1 tot 9 voor de komma staat. Het aantal verschuivingen is de exponent: komma naar links geeft een positieve exponent, komma naar rechts een negatieve.";
+const TH="Regel van 3: 1 h → 60 min → 3 600 s. Van grote naar kleine eenheid vermenigvuldig je, van kleine naar grote eenheid deel je.";
+function stepHint(f,to,k){const d=Math.abs(k);return f+" naar "+to+": "+d+" stap"+(d>1?"pen":"")+" "+(k>0?"omlaag op de trap, het getal wordt groter (× 10"+sup(d)+")":"omhoog op de trap, het getal wordt kleiner (: 10"+sup(d)+")")}
+function lenQ(hard,chain){
+ for(let t=0;t<80;t++){
+  const f=pick(K);let to,v;
+  if(chain){if(f==="m")continue;to="m";v=pick([80,25.5,5.58,1525,2.455,38.25,12,160,0.45,7])}
+  else if(hard){to=pick(K);v=pick([1.5,12,25.5,38.25,5.58,80,1525,2.455,7,0.45,160,9.2])}
+  else{const j=K.indexOf(f)+pick([-2,-1,1,2]);if(j<0||j>6)continue;to=K[j];v=pick([1,2,3,5,8,10,12,25,40,60,7.5])}
+  if(to===f)continue;
+  const k=L[f]-L[to],a=clean(v*Math.pow(10,k));
+  if(a<1e-4||a>1e7)continue;
+  const bl=[{u:to,v:a}];if(chain)bl.push({u:to,v:a,s:1});
+  return{lab:pick(["l","b","h"]),start:fmt(v)+" "+f,bl,lad:[f,to],ladU:K,hint:chain?[stepHint(f,to,k),SH]:[stepHint(f,to,k)]};
+ }
+ return null;
+}
+function massQ(){
+ for(let t=0;t<80;t++){
+  const f=pick(["kg","g","mg"]),to=pick(["kg","g","mg"]);if(f===to)continue;
+  const v=pick(f==="kg"?[2.5,0.75,1.2,0.05,3,12.5,0.4,0.008]:f==="g"?[250,9.05,1500,75,3,0.5,480,2]:[50000,750,2500,125,6000,80]);
+  const k=MU[f]-MU[to],a=clean(v*Math.pow(10,k));if(a<1e-4||a>1e8)continue;
+  const sc=Math.random()<.5,bl=[{u:to,v:a}];if(sc)bl.push({u:to,v:a,s:1});
+  return{lab:"m",start:fmt(v)+" "+f,bl,lad:[f,to],ladU:MK,hint:sc?[stepHint(f,to,k),SH]:[stepHint(f,to,k)]};
+ }
+ return null;
+}
+function timeQ(chain,withSci){
+ const down=Math.random()<.5,seq=down?["h","min","s"]:["s","min","h"];
+ const v0=pick(down?[1.6,2.5,0.5,1.25,3,0.75,5.5,0.25]:[1800,5400,7200,9000,900,3600]);
+ const per={h:3600,min:60,s:1},sec=down?v0*3600:v0,val=u=>clean(sec/per[u]);
+ const bl=[{u:seq[1],v:val(seq[1])}];
+ if(chain)bl.push({u:seq[2],v:val(seq[2])});
+ if(withSci){const e=seq[chain?2:1];bl.push({u:e,v:val(e),s:1})}
+ return{lab:"t",start:fmt(v0)+" "+seq[0],bl,lad:null,hint:withSci?[TH,SH]:[TH]};
+}
+function sciQ(){
+ const u=pick(["m","m","s","g"]),c=pick([1,1.25,1.5,2.5,3.8,4.55,5.58,6.2,7.25,8,9.1]),n=pick([-3,-2,-1,1,2,3,4,5,6]),v=clean(c*Math.pow(10,n));
+ return{lab:u==="s"?"t":u==="g"?"m":pick(["l","b","h"]),start:fmt(v)+" "+u,bl:[{u,v,s:1}],lad:null,hint:[SH]};
+}
+const CONV=["len1","len2","mass","time","sci","book"];
+function convQ(m){
+ let q=null;
+ while(!q)q=m==="len1"?lenQ(0,0):m==="len2"?lenQ(1,0):m==="mass"?massQ():m==="time"?timeQ(Math.random()<.5,0):m==="sci"?sciQ():(Math.random()<.5?lenQ(1,1):timeQ(1,1));
+ q.type="conv";q.topic="conv";q.pre=q.lab+" = "+q.start;
+ const only=q.bl.length===1&&q.bl[0].s,any=q.bl.some(b=>b.s);
+ q.instr=only?"Schrijf in wetenschappelijke notatie: a · 10ⁿ, met 1 ≤ a < 10.":any?"Zet om en schrijf het laatste antwoord in wetenschappelijke notatie.":"Zet om naar de gevraagde eenheid.";
+ return q;
+}
+function full(q){
+ return q.lab+" = "+q.start+q.bl.map(b=>{const s=b.s?sci(b.v):0;return " = "+(b.s?fmt(s.c)+" · 10"+sup(s.n):fmt(b.v))+" "+b.u}).join("");
+}
+
+/* ---------- grootheden en eenheden ---------- */
+const G=[
+ {g:"tijd",dg:"de tijd",s:"t",e:"seconde",es:"s",inst:["chronometer","uurwerk"],tr:"minuut (min)",tw:"De minuut"},
+ {g:"lengte",dg:"de lengte",s:"l",e:"meter",es:"m",inst:["lintmeter","rolmeter","meetlat"],tr:"centimeter (cm)",tw:"De centimeter"},
+ {g:"volume",dg:"het volume",s:"V",e:"kubieke meter",es:"m³",inst:["maatcilinder","bekerglas"],tr:"liter (l)",tw:"De liter"},
+ {g:"massa",dg:"de massa",s:"m",e:"kilogram",es:"kg",inst:["balans","keukenweegschaal"],tr:"gram (g)",tw:"De gram"}
+];
+const GEN={g:"energie",dg:"de energie",s:"E",e:"joule",es:"J",tr:"kilocalorie (kcal)",tw:"De kilocalorie"};
+const GH="Tijd: symbool t, hoofdeenheid seconde (s). Lengte: l, meter (m). Volume: V, kubieke meter (m³). Massa: m, kilogram (kg). Energie: E, joule (J).";
+const GD=[
+ ["Wat is een grootheid?","een eigenschap van een voorwerp die je kunt meten met een meetinstrument",["de maat waarin je een meetresultaat uitdrukt","het getal dat je afleest","het meetinstrument zelf"],"Een grootheid is een eigenschap van een voorwerp die je kunt meten met een meetinstrument, bv. lengte of massa."],
+ ["Wat is een eenheid?","de maat waarin je een grootheid uitdrukt met een getalwaarde",["een eigenschap die je kunt meten","het grootste getal op een meetinstrument","een meetinstrument"],"Een eenheid is de maat waarin je een grootheid uitdrukt met een getalwaarde, bv. meter of seconde."],
+ ["Welke eenheden heeft elke grootheid?","één hoofdeenheid en afgeleide eenheden (grotere en kleinere)",["alleen een hoofdeenheid","twee hoofdeenheden","geen eenheden"],"Elke grootheid heeft één hoofdeenheid en afgeleide eenheden die groter of kleiner zijn."],
+ ["Welke eenheid is een afgeleide eenheid van de meter?","de kilometer",["de seconde","de kilogram","de liter"],"De kilometer is groter dan de meter. Het is een afgeleide eenheid van de lengte."],
+ ["Waaruit bestaat een meetresultaat zoals t = 12,25 s?","symbool van de grootheid, =-teken, maatgetal en symbool van de eenheid",["alleen een getal","de naam van het meetinstrument en een getal","het maatgetal en de nauwkeurigheid"],"Een meetresultaat bestaat uit het symbool van de grootheid (t), het =-teken, het maatgetal (12,25) en het symbool van de eenheid (s)."]
+];
+const GQ=["lengte","massa","tijd","volume","snelheid","temperatuur","energie"],EQ=["kilogram","kubieke meter","meter per seconde","millimeter","minuut","joule","seconde","liter","gram"];
+const MR=[["t","12,25","s"],["m","3,490","kg"],["V","21","ml"],["h","115","cm"],["l","0,250","m"],["t","9,58","s"]];
+const SPI=[
+ ["Bij hoogspringen meet je hoe hoog de lat ligt. Welk meetinstrument gebruik je?","rolmeter",["chronometer","balans","bekerglas"],"Je meet een hoogte, dus een lengte. Daarvoor gebruik je een rolmeter."],
+ ["Bij een 100 m sprint meet je de tijd. Welk meetinstrument gebruik je?","chronometer",["rolmeter","balans","maatcilinder"],"De tijd meet je met een chronometer."],
+ ["Bij kogelstoten meet je hoe ver de kogel komt. Welk meetinstrument gebruik je?","lintmeter",["chronometer","keukenweegschaal","bekerglas"],"Je meet een afstand, dus een lengte. Daarvoor gebruik je een lintmeter."],
+ ["Je wilt weten hoeveel gram eiwitrijk voedsel je eet. Welk meetinstrument gebruik je?","keukenweegschaal",["lintmeter","chronometer","maatcilinder"],"Je meet een massa in gram. Daarvoor gebruik je een keukenweegschaal."],
+ ["Bij gewichtheffen wil je de massa van de gewichten kennen. Welk meetinstrument gebruik je?","balans",["rolmeter","chronometer","bekerglas"],"Je meet een massa. Daarvoor gebruik je een balans."],
+ ["Je wilt weten hoeveel ml water je drinkt tijdens een training. Welk meetinstrument gebruik je?","maatcilinder",["balans","chronometer","lintmeter"],"Je meet een volume. Daarvoor gebruik je een maatcilinder of een bekerglas."]
+];
+function grootQ(){
+ const x=pick(G),o=G.filter(y=>y!==x);
+ switch(rand(0,11)){
+ case 0:{const y=pick(G.concat([GEN])),oo=G.filter(z=>z!==y);
+   return mc("groot","Wat is het symbool van de grootheid "+y.g+"?",y.s,[y.es].concat(oo.map(z=>z.s)),"Het symbool van de grootheid "+y.g+" is "+y.s+". "+y.es+" is het symbool van de eenheid "+y.e+".",GH)}
+ case 1:{const y=pick(G.concat([GEN])),oo=G.filter(z=>z!==y);
+   return mc("groot","Wat is de hoofdeenheid van "+y.dg+"?",y.e+" ("+y.es+")",[y.tr].concat(sample(oo,2).map(z=>z.e+" ("+z.es+")")),"De hoofdeenheid van "+y.dg+" is de "+y.e+" ("+y.es+"). "+y.tw+" is ook een eenheid van "+y.dg+", maar niet de hoofdeenheid.",GH)}
+ case 2:{const i=pick(x.inst);return mc("groot","Met welk meetinstrument meet je "+x.dg+"?",i,o.map(y=>pick(y.inst)),"Met een "+i+" meet je "+x.dg+".",GH)}
+ case 3:{const i=pick(x.inst);return mc("groot","Welke grootheid meet je met een "+i+"?",x.g,o.map(y=>y.g),"Met een "+i+" meet je "+x.dg+".",GH)}
+ case 4:{const t=pick([
+   {q:"In m = "+fx(rand(1000,9999)/1000,3)+" kg: waar staat de letter m vooraan voor?",c:"de grootheid massa",w:["de eenheid meter","de eenheid minuut","de grootheid meter"],e:"Vooraan staat het symbool van de grootheid: m is massa. De eenheid staat achter het getal: kg."},
+   {q:"In l = "+rand(2,90)+" m: waar staat de letter m achter het getal voor?",c:"de eenheid meter",w:["de grootheid massa","de eenheid minuut","de grootheid lengte"],e:"Achter het getal staat de eenheid: m is de meter. Vooraan staat de grootheid lengte (l)."},
+   {q:"In t = "+rand(2,59)+" min: waar staat de letter t voor?",c:"de grootheid tijd",w:["de eenheid tijd","de eenheid ton","de grootheid temperatuur"],e:"Vooraan staat het symbool van de grootheid: t is tijd. De eenheid is min (minuut)."},
+   {q:"In V = "+rand(10,250)+" ml: waar staat de letter V voor?",c:"de grootheid volume",w:["de eenheid volume","de eenheid liter","de grootheid snelheid"],e:"V is het symbool van de grootheid volume. De eenheid is ml (milliliter)."}
+  ]);return mc("groot",t.q,t.c,t.w,t.e,"Vooraan staat het symbool van de grootheid, achter het getal staat de eenheid.")}
+ case 5:{const t=pick([["l","lengte",["liter","hoogte","breedte"]],["h","hoogte",["uur","lengte","breedte"]],["b","breedte",["hoogte","lengte","bereik"]]]);
+   return mc("groot","Waar staat "+t[0]+" voor in "+t[0]+" = "+fx(rand(100,9999)/100,2)+" m?",t[1],t[2],"l is lengte, b is breedte en h is hoogte. Het zijn allemaal lengtes, met als hoofdeenheid de meter.","Lengte, breedte en hoogte zijn allemaal lengtes.")}
+ case 6:{const t=pick([["m/s","snelheid"],["ml","volume"],["min","tijd"],["g","massa"],["km","lengte"],["h","tijd"],["m³","volume"],["mm","lengte"],["kg","massa"],["J","energie"],["mg","massa"]]);
+   return mc("groot","Bij welke grootheid hoort de eenheid "+t[0]+"?",t[1],sample(["tijd","lengte","volume","massa","snelheid","energie"].filter(g=>g!==t[1]),3),t[0]+" is een eenheid van "+t[1]+".",GH)}
+ case 7:return vergelijkQ();
+ case 8:{const isG=Math.random()<.5,w=pick(isG?GQ:EQ),q=mcf("groot","Is "+w+" een grootheid of een eenheid?",isG?"een grootheid":"een eenheid",["een grootheid","een eenheid"],
+   isG?cap(w)+" is een grootheid: een eigenschap die je kunt meten met een meetinstrument.":cap(w)+" is een eenheid: de maat waarin je een grootheid uitdrukt.","Een grootheid is wat je meet (bv. lengte). Een eenheid is de maat waarin je het uitdrukt (bv. meter).");return q}
+ case 9:return fromList("groot",GD,GH);
+ case 10:{const r=pick(MR),s=r[0]+" = "+r[1]+" "+r[2],part=rand(0,2),names=["het symbool van de grootheid","het maatgetal","het symbool van de eenheid"],vals=[r[0],r[1],r[2]];
+   const q=mc("groot","Wat is "+names[part]+" in het meetresultaat "+s+"?",vals[part],vals.filter((v,i)=>i!==part).concat(["="]),"In "+s+" is "+r[0]+" het symbool van de grootheid, "+r[1]+" het maatgetal en "+r[2]+" het symbool van de eenheid.","Een meetresultaat: symbool van de grootheid, =-teken, maatgetal, symbool van de eenheid.");return q}
+ default:return fromList("groot",SPI,GH);
+ }
+}
+function vergelijkQ(){
+ let q;
+ if(Math.random()<.5){
+  const [a,b]=sample(["Lien","Sara","Noor","Amira","Fien","Yasmine","Lotte","Zoë"],2);
+  const ha=rand(170,199),hb=Math.random()<.2?ha:ha+pick([-4,-3,-2,-1,1,2,3,4]);
+  const c=ha===hb?"Ze sprongen even hoog":ha>hb?a:b;
+  q=mc("groot","Wie sprong het hoogst?",c,[],a+": "+ha+" cm = "+fx(ha/100,2)+" m. "+b+": "+fx(hb/100,2)+" m. "+(ha===hb?"Dat is even hoog.":c+" sprong het hoogst."),"100 cm = 1 m. Zet beide hoogtes om naar meter.");
+  q.ctx=a+" springt "+ha+" cm hoog. "+b+" springt "+fx(hb/100,2)+" m hoog.";
+  q.opts=[a,b,"Ze sprongen even hoog"];
+ }else{
+  const [a,b]=sample(["Tom","Jef","Bilal","Rayan","Lars","Milan","Sem","Adam"],2);
+  const mA=rand(4,20),ta=120+mA,tb=ta+pick([-3,-2,-1,1,2,3])+pick([0,.5]);
+  const c=ta<tb?a:b;
+  q=mc("groot","Wie liep de marathon het snelst?",c,[],a+": 2 h "+mA+" min = 120 min + "+mA+" min = "+ta+" min. "+b+": "+fmt(tb)+" min. "+c+" had de kortste tijd en liep dus het snelst.","1 h = 60 min. Zet beide tijden om naar minuten.");
+  q.ctx=a+" loopt de marathon in 2 h "+mA+" min. "+b+" loopt de marathon in "+fmt(tb)+" min.";
+  q.opts=[a,b,"Ze liepen even snel"];
+ }
+ q.instr="Vergelijk de sportprestaties. Zet eerst om naar dezelfde eenheid.";
+ return q;
+}
+
+/* ---------- nauwkeurigheid ---------- */
+const NU=[["m","l"],["cm","h"],["mm","b"],["km","l"],["kg","m"],["g","m"],["s","t"],["ml","V"],["l","V"]];
+const PL=["eenheden","tienden","honderdsten","duizendsten"];
+function vs(d,max){const ip=rand(1,max);return d?ip+","+String(rand(0,Math.pow(10,d)-1)).padStart(d,"0"):String(ip)}
+const NC=[
+ ["Wat is de meetnauwkeurigheid van een meetinstrument?","de kleinste schaalverdeling die je kunt aflezen",["de maximale waarde die je kunt aflezen","de prijs van het meetinstrument","het aantal keer dat je meet"],"De meetnauwkeurigheid is de kleinste schaalverdeling die je kunt aflezen."],
+ ["Wat is het meetbereik van een meetinstrument?","de maximale waarde die je kunt aflezen",["de kleinste schaalverdeling die je kunt aflezen","de afstand tussen twee streepjes","de eenheid op het meetinstrument"],"Het meetbereik is de maximale waarde die je kunt aflezen."],
+ ["Met welke twee dingen houd je rekening als je een meetinstrument kiest?","de meetnauwkeurigheid en het meetbereik",["de kleur en de prijs","de massa en het volume","de hypothese en het besluit"],"Je kiest een meetinstrument op basis van de meetnauwkeurigheid (kleinste schaalverdeling) en het meetbereik (maximale waarde)."],
+ ["Welk meetinstrument meet de tijd het nauwkeurigst?","een chronometer met nauwkeurigheid 0,01 s",["een chronometer met nauwkeurigheid 0,1 s","een digitale klok met nauwkeurigheid 1 s","een uurwerk met nauwkeurigheid 1 min"],"Hoe kleiner de nauwkeurigheid, hoe nauwkeuriger je meet. 0,01 s is de kleinste."],
+ ["Je wilt een afstand van 100 m afmeten voor een sprint. Welk meetinstrument heeft een geschikt meetbereik?","een rolmeter van 100 m",["een meetlat van 30 cm","een plooimeter van 2 m","een groeimeter van 2 m"],"Het meetbereik moet groot genoeg zijn. Met een rolmeter van 100 m meet je de hele afstand in één keer."],
+ ["Hoe kun je de tijd bij een 100 m sprint nauwkeuriger meten dan met een chronometer in de hand?","met een fotofinish of automatische tijdmeting",["door sneller op de knop te drukken","door de tijd af te ronden op seconden","door de afstand korter te maken"],"Een fotofinish legt met een speciale camera vast wanneer elke atleet de finish passeert. Zo zie je verschillen die je met het blote oog niet ziet."],
+ ["Hoe wordt de tijd van elke loper gemeten bij een marathon met chips?","sensoren in tijdmatten detecteren de chip van de loper",["een leerling drukt een chronometer in","de loper schrijft zijn eigen tijd op","een camera telt de stappen"],"Elke loper draagt een chip. Loopt hij over een tijdmat, dan vangt een sensor het signaal op en een computer registreert de tijd."],
+ ["Waarom zijn nauwkeurige meetinstrumenten belangrijk in sport?","kleine verschillen kunnen het verschil maken tussen winst en verlies",["dan lopen atleten sneller","dan heb je geen eenheden nodig","dan hoef je niet meer te meten"],"Bij een 100 m sprint kan 0,01 s het verschil maken tussen winst en verlies."],
+ ["Hoe kun je de nauwkeurigheid van een experiment vergroten?","een nauwkeuriger meetinstrument gebruiken en de meting herhalen",["de resultaten afronden","minder metingen doen","de eenheid weglaten"],"Met een nauwkeuriger meetinstrument en herhaalde metingen wordt je resultaat betrouwbaarder."],
+ ["Je wilt 25 ml water zo nauwkeurig mogelijk afmeten in één keer. Welke maatcilinder kies je?","meetbereik 50 ml, nauwkeurigheid 1 ml",["meetbereik 50 ml, nauwkeurigheid 5 ml","meetbereik 20 ml, nauwkeurigheid 1 ml","meetbereik 500 ml, nauwkeurigheid 10 ml"],"Het meetbereik moet minstens 25 ml zijn, dus 20 ml valt af. Van de andere kies je de kleinste nauwkeurigheid: 1 ml."],
+ ["Je wilt 250 g bloem afwegen voor pannenkoeken. Welke weegschaal is het meest geschikt?","keukenweegschaal: meetbereik 5 kg, nauwkeurigheid 1 g",["personenweegschaal: meetbereik 150 kg, nauwkeurigheid 100 g","brievenweegschaal: meetbereik 100 g, nauwkeurigheid 1 g","weegbrug: meetbereik 50 000 kg, nauwkeurigheid 10 kg"],"Het meetbereik moet groter zijn dan 250 g (dus niet 100 g) en je wilt tot op de gram nauwkeurig wegen."]
+];
+const INS=[{i:"balans",u:"kg",n:"1",r:"130"},{i:"bekerglas",u:"ml",n:"10",r:"50"},{i:"lintmeter",u:"cm",n:"0,1",r:"150"},{i:"rolmeter",u:"m",n:"0,001",r:"5"},{i:"chronometer",u:"s",n:"0,01",r:"3600"},{i:"maatcilinder",u:"ml",n:"1",r:"100"}];
+function nauwQ(){
+ const k=rand(0,7);
+ if(k<2){
+  const nu=pick(NU),u=nu[0],s=nu[1],d=rand(0,u==="s"?2:u==="mm"?1:3),v=vs(d,u==="km"?50:["mm","g","ml"].includes(u)?999:99),n=clean(Math.pow(10,-d));
+  return{type:"num",topic:"nauw",instr:"Leid uit het meetresultaat de nauwkeurigheid van het meetinstrument af.",show:s+" = "+v+" "+u,pre:"nauwkeurigheid",bl:[{u,v:n}],
+   hint:["Kijk naar het laatste cijfer. Staat het op de plaats van de tienden, dan is de nauwkeurigheid 0,1. Bij honderdsten is dat 0,01 en bij duizendsten 0,001. Staat er geen komma, dan is het 1. Ook een 0 op het einde telt mee!"],
+   expl:"Het laatste cijfer van "+v+" "+u+" staat op de plaats van de "+PL[d]+", dus de nauwkeurigheid is "+fmt(n)+" "+u+"."};
+ }
+ if(k<4){
+  let it;
+  for(let t=0;t<60;t++){
+   it=sample(["km","m","dm","cm","mm"],3).map(u=>{const d=rand(0,u==="mm"?1:3);return{u,d,e:L[u]-d,v:vs(d,u==="km"?20:u==="mm"?999:99),s:pick(["l","b","h"])}});
+   if(uniq(it.map(x=>x.e)).length===3)break;
+  }
+  const best=it.reduce((a,b)=>b.e<a.e?b:a),lab=x=>x.s+" = "+x.v+" "+x.u;
+  const q=mc("nauw","Welk meetresultaat is het nauwkeurigst?",lab(best),it.filter(x=>x!==best).map(lab),
+   it.map(x=>x.v+" "+x.u+" heeft nauwkeurigheid "+fmt(Math.pow(10,-x.d))+" "+x.u+(x.u==="mm"?"":" = "+fmt(Math.pow(10,x.e+3))+" mm")).join(". ")+". Het nauwkeurigste resultaat heeft de kleinste nauwkeurigheid.",
+   "Bepaal van elk resultaat de nauwkeurigheid en zet die om naar dezelfde eenheid, bv. mm. Hoe kleiner de nauwkeurigheid, hoe nauwkeuriger.");
+  q.instr="Vergelijk de meetresultaten.";
+  return q;
+ }
+ if(k===4){
+  const c=pick([{i:"chronometer",u:"s",k:2,s:"t",r:[10,99]},{i:"rolmeter",u:"m",k:2,s:"l",r:[10,99]},{i:"digitale keukenweegschaal",u:"kg",k:3,s:"m",r:[1,4]},{i:"lintmeter",u:"m",k:3,s:"b",r:[1,9]}]);
+  const v=rand(c.r[0],c.r[1])+rand(1,9)/10,w=["","1 cijfer","2 cijfers","3 cijfers"];
+  const q=mc("nauw","Hoe noteer je dit meetresultaat volgens de nauwkeurigheid?",c.s+" = "+fx(v,c.k)+" "+c.u,[0,1,c.k+1].map(d=>c.s+" = "+fx(v,d)+" "+c.u),
+   "Met een nauwkeurigheid van "+fx(Math.pow(10,-c.k),c.k)+" "+c.u+" schrijf je "+w[c.k]+" na de komma: "+fx(v,c.k)+" "+c.u+". Zo toon je hoe nauwkeurig je gemeten hebt.",
+   "Schrijf zoveel cijfers na de komma als de nauwkeurigheid van het meetinstrument. Vul aan met nullen als dat nodig is.");
+  q.ctx="Je meet met een "+c.i+" met een nauwkeurigheid van "+fx(Math.pow(10,-c.k),c.k)+" "+c.u+". Het resultaat is precies "+fmt(v)+" "+c.u+".";
+  return q;
+ }
+ if(k===5){
+  const m=pick(INS),A=(a,b)=>"meetnauwkeurigheid "+a+" "+m.u+" en meetbereik "+b+" "+m.u;
+  const q=mc("nauw","Welke uitspraak is juist?",A(m.n,m.r),[A(m.r,m.n),A(m.n,m.n),A(m.r,m.r)],
+   "De kleinste schaalverdeling ("+m.n+" "+m.u+") is de meetnauwkeurigheid. De maximale waarde ("+m.r+" "+m.u+") is het meetbereik.",
+   "Meetnauwkeurigheid = kleinste schaalverdeling. Meetbereik = maximale waarde.");
+  q.ctx="Een "+m.i+" heeft een kleinste schaalverdeling van "+m.n+" "+m.u+" en een maximale waarde van "+m.r+" "+m.u+".";
+  return q;
+ }
+ return fromList("nauw",NC);
+}
+
+/* ---------- tabellen en grafieken ---------- */
+const SC=[
+ {t:"Een loper doet mee aan de marathon (42 km). Om de 10 km wordt de tijd gemeten met automatische tijdmeting.",g:"afstand",m:"tijd",u:{tijd:"min"}},
+ {t:"Een fietser rijdt met constante snelheid 100 m ver. Bij elk merkteken van 10 m meet een leerling de tijd met een chronometer.",g:"afstand",m:"tijd",u:{tijd:"s"}},
+ {t:"Een sprinter loopt 100 m, telkens met een andere loopsnelheid. Je meet hoe lang hij erover doet.",g:"snelheid",m:"tijd",u:{tijd:"s"}},
+ {t:"Een zwemster zwemt 10 minuten. Na elke minuut noteer je hoeveel meter ze al gezwommen heeft.",g:"tijd",m:"afstand",u:{tijd:"min"}},
+ {t:"Een atleet stoot kogels met een verschillende massa. Je meet telkens hoe ver de kogel komt.",g:"massa",m:"afstand",u:{massa:"kg"}},
+ {t:"Leerlingen vullen een bekerglas met warm water en meten om de vijf minuten de temperatuur.",g:"tijd",m:"temperatuur",u:{tijd:"min"}},
+ {t:"Aan een veer hang je om de beurt een massa van 10 g, 20 g, 30 g en 40 g. Je meet telkens de lengte van de veer.",g:"massa",m:"lengte",u:{massa:"g"}},
+ {t:"Tijdens een training meet je om de 15 minuten hoeveel water er nog in je drinkbus zit.",g:"tijd",m:"volume",u:{tijd:"min",volume:"ml"}}
+];
+const SYM={tijd:"t",massa:"m",volume:"V"},ART={tijd:"de tijd",massa:"de massa",volume:"het volume",afstand:"de afstand",snelheid:"de snelheid",temperatuur:"de temperatuur",lengte:"de lengte"};
+const GR=["afstand","tijd","snelheid","massa","volume","temperatuur","lengte"];
+const TC=[
+ ["Hoe noem je de gegeven grootheid ook?","de onafhankelijke grootheid",["de afhankelijke grootheid","de constante grootheid","de gemeten grootheid"],"De gegeven grootheid kun je al invullen voor de start van het experiment. Het is de onafhankelijke grootheid."],
+ ["Hoe noem je de gemeten grootheid ook?","de afhankelijke grootheid",["de onafhankelijke grootheid","de gegeven grootheid","de vaste grootheid"],"De gemeten grootheid meet je tijdens het experiment. Het is de afhankelijke grootheid."],
+ ["Welke grootheid kun je al invullen vóór de start van het experiment?","de gegeven grootheid",["de gemeten grootheid","allebei","geen van beide"],"De gegeven grootheid kies je zelf, dus die kun je vooraf invullen."],
+ ["Wat noteer je in de eerste rij of kolom van een tabel?","de gegeven grootheid",["de gemeten grootheid","het besluit","de nauwkeurigheid"],"In de eerste rij of kolom noteer je de gegeven grootheid, in de tweede de gemeten grootheid."],
+ ["Wat schrijf je in de hoofding (kolomkop) van een tabel?","de grootheid met haar eenheid in symbolen",["alleen de meetresultaten","de onderzoeksvraag","de naam van het meetinstrument"],"In de kolomkop schrijf je bijvoorbeeld t (s): het symbool van de grootheid met de eenheid tussen haakjes."],
+ ["Hoe noteer je de meetresultaten in een tabel?","volgens de nauwkeurigheid van het meetinstrument",["altijd afgerond op een geheel getal","met zoveel mogelijk cijfers na de komma","zonder eenheid"],"Je noteert elk meetresultaat zo nauwkeurig als het meetinstrument toelaat."],
+ ["Wat heeft elke as van een grafiek nodig?","een pijl en een grootheid met haar eenheid",["alleen een getal","een kleur","de onderzoeksvraag"],"Elke as eindigt op een pijl en je zet er de grootheid met haar eenheid bij."],
+ ["Wat komt er op de horizontale as (x-as) van een grafiek?","de gegeven grootheid met haar eenheid",["de gemeten grootheid met haar eenheid","de onderzoeksvraag","de nauwkeurigheid"],"Op de horizontale as komt altijd de gegeven grootheid, op de verticale as de gemeten grootheid."],
+ ["Wat komt er op de verticale as (y-as) van een grafiek?","de gemeten grootheid met haar eenheid",["de gegeven grootheid met haar eenheid","de titel van het experiment","de tijd, altijd"],"Op de verticale as komt altijd de gemeten grootheid met haar eenheid."]
+];
+function tabelQ(){
+ const k=rand(0,6),s=pick(SC);let q;
+ if(k<2){
+  const w=k?s.m:s.g,other=k?s.g:s.m;
+  q=mc("tabel","Wat is de "+(k?"gemeten":"gegeven")+" grootheid?",w,[other].concat(sample(GR.filter(g=>g!==w&&g!==other),2)),
+   "De gegeven grootheid kies je vóór het experiment: "+s.g+". De gemeten grootheid meet je tijdens het experiment: "+s.m+".",
+   "De gegeven grootheid kun je al invullen vóór de start. De gemeten grootheid meet je tijdens het experiment.");
+ }else if(k===2){
+  const g=pick([s.g,s.m].filter(x=>s.u[x])),u=s.u[g],y=SYM[g];
+  q=mc("tabel","Welke kolomkop past bij "+ART[g]+" in deze tabel?",y+" ("+u+")",[u+" ("+y+")",y+" = "+u,g+" "+u],
+   "In de kolomkop schrijf je de grootheid en de eenheid in symbolen: "+y+" ("+u+").","Eerst het symbool van de grootheid, dan de eenheid tussen haakjes.");
+ }else if(k===3){
+  const gg=Math.random()<.5,g=gg?s.g:s.m,c=gg?"de horizontale as (x-as)":"de verticale as (y-as)";
+  q=mc("tabel","Op welke as van de grafiek zet je "+ART[g]+"?",c,[gg?"de verticale as (y-as)":"de horizontale as (x-as)","op beide assen","je zet "+g+" niet in de grafiek"],
+   cap(ART[g])+" is hier de "+(gg?"gegeven":"gemeten")+" grootheid. De gegeven grootheid komt op de horizontale as, de gemeten grootheid op de verticale as.",
+   "Bepaal eerst of het de gegeven of de gemeten grootheid is.");
+ }else if(k===4){return fromList("tabel",TC)}
+ else return graphQ();
+ q.ctx=s.t;return q;
+}
+function graphQ(){
+ const v=pick([4,5,10]),ys={4:5,5:4,10:2}[v],xs=[20,40,60,80,100],hi=rand(0,4),rev=Math.random()<.5,x=xs[hi],y=x/v;
+ const html=graph({xmax:100,xstep:20,ymax:100/v,ystep:ys,xlab:"afstand (m)",ylab:"tijd (s)",lx:100,ly:100/v,pts:xs.filter((a,i)=>i!==hi).map(a=>[a,a/v]),aria:"Grafiek van de tijd in functie van de afstand: een halfrechte uit de oorsprong"});
+ return{type:"num",topic:"tabel",instr:"Lees de grafiek af.",ctx:"Een fietser rijdt met constante snelheid. De grafiek toont de tijd in functie van de afstand.",html,
+  show:rev?"Na hoeveel meter is de tijd "+fmt(y)+" s?":"Hoeveel tijd heeft de fietser nodig voor "+x+" m?",
+  pre:rev?"afstand":"tijd",bl:[{u:rev?"m":"s",v:rev?x:y}],
+  hint:[rev?"Zoek "+fmt(y)+" s op de verticale as, ga horizontaal naar de grafieklijn en lees recht naar beneden af op de horizontale as.":"Zoek "+x+" m op de horizontale as, ga recht omhoog tot de grafieklijn en lees links af op de verticale as."],
+  expl:"Op de grafieklijn hoort bij "+x+" m een tijd van "+fmt(y)+" s. Controle: afstand : tijd = "+x+" m : "+fmt(y)+" s = "+v+" m/s, net als bij de andere punten."};
+}
+
+/* ---------- verbanden ---------- */
+const VH="Recht evenredig: a : b blijft gelijk, de grafiek is een halfrechte uit de oorsprong. Omgekeerd evenredig: a · b blijft gelijk, de grafiek is een hyperbool.";
+const VC=[
+ ["Als de afstand verdubbelt bij dezelfde snelheid, dan ...","verdubbelt de tijd",["halveert de tijd","blijft de tijd gelijk","verviervoudigt de tijd"],"Bij een constante snelheid zijn afstand en tijd recht evenredig."],
+ ["Als de loopsnelheid verdubbelt bij dezelfde afstand, dan ...","halveert de tijd",["verdubbelt de tijd","blijft de tijd gelijk","wordt de tijd 0"],"Bij een vaste afstand zijn snelheid en tijd omgekeerd evenredig."],
+ ["Wat blijft constant bij een recht evenredig verband?","de verhouding a : b",["het product a · b","de som a + b","het verschil a − b"],"Recht evenredig: a : b = constant."],
+ ["Wat blijft constant bij een omgekeerd evenredig verband?","het product a · b",["de verhouding a : b","de som a + b","het verschil a − b"],"Omgekeerd evenredig: a · b = constant."],
+ ["Hoe ziet de grafiek van een recht evenredig verband eruit?","een halfrechte uit de oorsprong",["een kromme of hyperbool","een horizontale lijn","een dalende rechte"],"Recht evenredig geeft een halfrechte die in de oorsprong (0, 0) begint."],
+ ["Hoe ziet de grafiek van een omgekeerd evenredig verband eruit?","een kromme of hyperbool",["een halfrechte uit de oorsprong","een horizontale lijn","een stijgende rechte"],"Omgekeerd evenredig geeft een kromme: een hyperbool."],
+ ["De constante verhouding afstand : tijd noemen we ...","de snelheid",["de massa","het meetbereik","de nauwkeurigheid"],"Afstand : tijd is de snelheid, een nieuwe grootheid met eenheid m/s."],
+ ["Het constante product snelheid · tijd stelt ... voor.","de afstand",["de snelheid","de tijd","de massa"],"Snelheid · tijd = afstand."],
+ ["Waarom ligt het punt (0, 0) op de grafieklijn afstand–tijd van een fietser?","na 0 m is er nog 0 s verstreken",["elke grafiek begint in 0","de fietser staat stil","de snelheid is 0"],"Bij de start heeft de fietser nog geen afstand afgelegd en is er nog geen tijd verstreken."],
+ ["Als a verdrievoudigt bij een omgekeerd evenredig verband, dan ...","wordt b drie keer kleiner",["wordt b drie keer groter","blijft b gelijk","wordt b drie minder"],"Omgekeerd evenredig: a · b blijft gelijk. Wordt a drie keer groter, dan wordt b drie keer kleiner."],
+ ["Als a halveert bij een recht evenredig verband, dan ...","halveert b ook",["verdubbelt b","blijft b gelijk","wordt b 0"],"Recht evenredig: a : b blijft gelijk, dus a en b veranderen op dezelfde manier."],
+ ["Bij Usain Bolt stijgt de snelheid eerst snel en daarna bijna niet meer. Welk verband is er tussen afstand en snelheid?","een ander verband: niet evenredig",["recht evenredig","omgekeerd evenredig","er is geen grafiek mogelijk"],"De grafiek is geen halfrechte uit de oorsprong en geen hyperbool. Het verband is niet evenredig."]
+];
+function classifyQ(){
+ const t=rand(0,2);let a,b,ex;
+ if(t===0){a=sample([1,2,3,4,5,6,8,10],4).sort((x,y)=>x-y);const k=pick([2,3,4,5]);b=a.map(x=>x*k);ex="b is telkens "+k+" keer a. De verhouding a : b blijft constant, dus recht evenredig."}
+ else if(t===1){const c=pick([12,24,36,48,60,120]),dv=[];for(let i=1;i<=c;i++)if(c%i===0)dv.push(i);a=sample(dv,4).sort((x,y)=>x-y);b=a.map(x=>c/x);ex="a · b is telkens "+c+". Het product blijft constant, dus omgekeerd evenredig."}
+ else{a=sample([1,2,3,4,5,6,8],4).sort((x,y)=>x-y);const k=pick([2,3,4]);
+  if(Math.random()<.5){const c=rand(1,5);b=a.map(x=>k*x+c);ex="b wordt groter, maar a : b blijft niet constant (de grafiek gaat niet door de oorsprong). Ook a · b is niet constant, dus geen van beide."}
+  else{const c=k*a[3]+rand(2,6);b=a.map(x=>c-k*x);ex="b wordt kleiner, maar a · b blijft niet constant. Ook a : b is niet constant, dus geen van beide."}}
+ const A=["recht evenredig","omgekeerd evenredig","geen van beide"];
+ const q=mcf("verband","Welk verband is er tussen a en b?",A[t],A,ex,"Bereken voor elke rij a : b en a · b. Blijft a : b gelijk? Dan is het recht evenredig. Blijft a · b gelijk? Dan is het omgekeerd evenredig.");
+ q.instr="Bekijk de tabel.";q.html=tbl(["a","b"],a.map((x,i)=>[x,b[i]]));
+ return q;
+}
+function missingQ(){
+ let head,rows,ctx,names,ex;
+ const s=rand(0,3),r=rand(0,3),ci=rand(0,1);
+ if(s===0){
+  const v=pick([2,4,5,8,10]),c=pick([2,5,10]);
+  rows=[1,2,3,4].map(n=>[v*c*n,c*n]);head=["afstand (m)","tijd (s)"];names=[["afstand","m"],["tijd","s"]];
+  ctx="Een fietser rijdt met constante snelheid.";
+  ex="Afstand en tijd zijn recht evenredig: afstand : tijd = "+v+" m/s in elke rij.";
+ }else if(s===1){
+  const D=pick([100,200,400]),sp=sample([1,2,4,5,8,10,20],4).sort((x,y)=>x-y);
+  rows=sp.map(x=>[x,clean(D/x)]);head=["snelheid (m/s)","tijd (s)"];names=[["snelheid","m/s"],["tijd","s"]];
+  ctx="Een loper legt telkens "+D+" m af, maar met een andere snelheid.";
+  ex="Snelheid en tijd zijn omgekeerd evenredig: snelheid · tijd = "+D+" m in elke rij.";
+ }else if(s===2){
+  const P=pick([3600,5400,7200]),tz=[];for(let i=20;i<=90;i++)if(P%i===0)tz.push(i);
+  const tt=sample(tz,4).sort((x,y)=>x-y);
+  rows=tt.map(x=>[x,P/x]);head=["aantal tanden","omwentelingen per minuut"];names=[["aantal tanden",""],["aantal omwentelingen per minuut",""]];
+  ctx="Met het versnellingsapparaat van een racefiets kies je uit tandwielen van verschillende grootte.";
+  ex="Het aantal tanden en het aantal omwentelingen per minuut zijn omgekeerd evenredig: tanden · omwentelingen = "+fmt(P)+" in elke rij.";
+ }else{
+  const per=pick([100,150,200]),lt=pick([30,40,45]),n=sample([1,2,3,4,5,6],4).sort((x,y)=>x-y);
+  rows=n.map(k=>[k*per,k*lt]);head=["afstand (km)","laadtijd (min)"];names=[["afstand","km"],["laadtijd","min"]];
+  ctx="Een elektrische auto moet na elke "+per+" km "+lt+" min opladen.";
+  ex="Afstand en laadtijd zijn recht evenredig: per "+per+" km komt er "+lt+" min laadtijd bij.";
+ }
+ const ans=rows[r][ci];
+ return{type:"num",topic:"verband",instr:"Vul de ontbrekende waarde in de tabel aan.",ctx,html:tbl(head,rows,[r,ci]),pre:"ontbrekende waarde",bl:[{u:names[ci][1],v:ans}],
+  hint:["Ontdek eerst het verband. Blijft de verhouding (deling) gelijk? Dan is het recht evenredig. Blijft het product gelijk? Dan is het omgekeerd evenredig."],
+  expl:ex+" De ontbrekende waarde ("+names[ci][0]+") is dus "+fmt(ans)+(names[ci][1]?" "+names[ci][1]:"")+"."};
+}
+function shapeQ(){
+ const t=pick(["lin","hyp"]),name=t==="lin"?"recht evenredig":"omgekeerd evenredig";
+ const q=mc("verband","Welke grafiek toont een "+name+" verband?",mini(t),["lin","hyp","off","dec"].filter(x=>x!==t).map(mini),
+  "Een recht evenredig verband geeft een halfrechte uit de oorsprong. Een omgekeerd evenredig verband geeft een kromme of hyperbool.",
+  "Recht evenredig: een halfrechte die in de oorsprong begint. Omgekeerd evenredig: een kromme die daalt maar nooit de assen raakt.");
+ q.svgOpts=true;q.corDesc=t==="lin"?"een halfrechte uit de oorsprong":"een kromme of hyperbool";q.instr="Bekijk de vier grafieken.";
+ return q;
+}
+function graphKindQ(){
+ const k=pick(["lin","hyp","off","dec","sat"]),A=["een recht evenredig verband","een omgekeerd evenredig verband","een ander verband"];
+ const c=k==="lin"?A[0]:k==="hyp"?A[1]:A[2];
+ const why={lin:"een halfrechte uit de oorsprong: recht evenredig.",hyp:"een kromme (hyperbool): omgekeerd evenredig.",off:"een rechte die niet door de oorsprong gaat. Dat is geen recht evenredig verband, maar een ander verband.",dec:"een dalende rechte. Dat is geen recht en geen omgekeerd evenredig verband.",sat:"een kromme die vanuit de oorsprong stijgt en dan afvlakt. Dat is geen halfrechte en geen hyperbool, dus een ander verband."}[k];
+ const q=mcf("verband","Welk verband toont deze grafiek?",c,A,"De grafiek is "+why,VH);
+ q.html='<div class="minibig" role="img" aria-label="Grafiek van b in functie van a">'+mini(k)+"</div>";q.instr="Bekijk de grafiek.";
+ return q;
+}
+function speedQ(){
+ const k=rand(0,3),H=["snelheid = afstand : tijd. Tijd = afstand : snelheid. Afstand = snelheid · tijd. Werk in meter en seconde als je m/s wilt."];
+ if(k===0){const D=pick([100,200,400,1000]),v=pick([2,4,5,8,10]),t=clean(D/v);
+  return num("verband",{ctx:"Een fietser legt "+D+" m af in "+fmt(t)+" s.",show:"Wat is de snelheid van de fietser?",pre:"snelheid",bl:[{u:"m/s",v}],hint:H,expl:"snelheid = afstand : tijd = "+D+" m : "+fmt(t)+" s = "+v+" m/s."})}
+ if(k===1){const D=pick([100,200,400]),v=pick([2,4,5,8,10]),t=clean(D/v);
+  return num("verband",{ctx:"Een loper loopt "+D+" m met een constante snelheid van "+v+" m/s.",show:"Hoe lang doet de loper erover?",pre:"tijd",bl:[{u:"s",v:t}],hint:H,expl:"tijd = afstand : snelheid = "+D+" m : "+v+" m/s = "+fmt(t)+" s."})}
+ if(k===2){const v=pick([2,3,4,5]),t=pick([10,20,30,60,120]),d=v*t;
+  return num("verband",{ctx:"Een zwemster zwemt "+t+" s lang met een constante snelheid van "+v+" m/s.",show:"Welke afstand legt ze af?",pre:"afstand",bl:[{u:"m",v:d}],hint:H,expl:"afstand = snelheid · tijd = "+v+" m/s · "+t+" s = "+d+" m."})}
+ const v=pick([2,3,4,5,6,8,10]),tm=pick([5,10,15,20,25,30]),d=v*60*tm,nm=pick(["Mo","Lina","Yusuf","Emma"]);
+ return num("verband",{ctx:nm+" rijdt met een elektrische step "+fmt(d/1000)+" km in "+tm+" min.",show:"Wat is de gemiddelde snelheid in m/s?",pre:"snelheid",bl:[{u:"m/s",v}],hint:H,
+  expl:fmt(d/1000)+" km = "+fmt(d)+" m en "+tm+" min = "+fmt(tm*60)+" s. snelheid = "+fmt(d)+" m : "+fmt(tm*60)+" s = "+v+" m/s."});
+}
+function verbandQ(){
+ const k=rand(0,9);
+ if(k<2)return classifyQ();
+ if(k<4)return missingQ();
+ if(k===4)return shapeQ();
+ if(k===5)return graphKindQ();
+ if(k<9)return speedQ();
+ return fromList("verband",VC,VH);
+}
+
+/* ---------- onderzoek ---------- */
+const ST=["onderzoeksvraag","hypothese","benodigdheden","werkwijze","waarnemingen","besluit","reflectie"];
+const AR={onderzoeksvraag:"de onderzoeksvraag",hypothese:"de hypothese",benodigdheden:"de benodigdheden",werkwijze:"de werkwijze",waarnemingen:"de waarnemingen",besluit:"het besluit",reflectie:"de reflectie"};
+const SD=[["een stappenplan van het experiment","werkwijze"],["een antwoord op de onderzoeksvraag","besluit"],["alle meetinstrumenten, materialen en stoffen die je gebruikt","benodigdheden"],["wat je verwacht dat de uitkomst zal zijn, vóór je het experiment uitvoert","hypothese"],["de metingen die je tijdens het experiment noteert, bv. in een tabel","waarnemingen"],["terugblikken op je eigen handelen tijdens het onderzoek","reflectie"],["een onderzoekbare vraag die begint met een vraagwoord","onderzoeksvraag"]];
+const OV=[
+ ["Wat is het verband tussen de massa van een kogel en de afstand die hij vliegt?",["De kogel vliegt verder als hij lichter is.","Is kogelstoten een leuke sport?","Kogelstoten is een olympische sport."]],
+ ["Hoe verandert de tijd op 100 m als je sneller loopt?",["Ik loop sneller dan mijn klasgenoot.","Loop jij graag de 100 meter?","De 100 meter is de kortste sprint."]],
+ ["Wat is het verband tussen de afstand en de tijd bij een fietser met constante snelheid?",["Fietsen is gezond.","Vind je fietsen leuk?","De fietser rijdt 100 m."]],
+ ["Hoeveel suiker zit er in bepaalde dranken?",["Cola is lekker.","Drink jij graag frisdrank?","Water bevat geen suiker."]]
+];
+const OM=[
+ ["Waarom herhaal je een experiment?","om toevallige meetfouten op te sporen en een betrouwbaarder resultaat te krijgen",["omdat de eerste keer altijd fout is","om meer tijd te hebben","om de hypothese te veranderen"],"Door een experiment te herhalen zie je of je metingen kloppen. Zo wordt je resultaat betrouwbaarder."],
+ ["Wat hoort NIET bij de benodigdheden van een fietsproef met tijdmeting?","de hypothese",["een chronometer","een rolmeter","krijt"],"Benodigdheden zijn meetinstrumenten, materialen en stoffen. De hypothese is een stap van het onderzoek."],
+ ["Waarmee begint een onderzoeksvraag?","met een vraagwoord zoals wat, waarom, wanneer, wie of hoe",["met ja of nee","met het besluit","met een meetresultaat"],"Een onderzoeksvraag begint met een vraagwoord en is onderzoekbaar."],
+ ["Je hypothese blijkt fout. Wat doe je?","je beantwoordt de onderzoeksvraag in het besluit met wat je echt gemeten hebt",["je past je metingen aan","je verandert je hypothese achteraf","je stopt met het onderzoek"],"Een hypothese mag fout zijn. In het besluit schrijf je wat je echt vastgesteld hebt."],
+ ["Wanneer stel je een hypothese op?","voordat je het experiment uitvoert",["nadat je het besluit geschreven hebt","tijdens de reflectie","je stelt nooit een hypothese op"],"De hypothese is je verwachting vóór het experiment."]
+];
+function onderzQ(){
+ const k=rand(0,5),H="De stappen van een onderzoek: onderzoeksvraag → hypothese → benodigdheden → werkwijze → waarnemingen → besluit → reflectie.";
+ if(k===0){const i=rand(0,5),c=ST[i+1];return mc("onderz","Welke stap van een onderzoek komt na "+AR[ST[i]]+"?",c,sample(ST.filter(x=>x!==c&&x!==ST[i]),3),"Na "+AR[ST[i]]+" "+(c.endsWith("en")?"komen ":"komt ")+AR[c]+". "+H,H)}
+ if(k<3){const d=pick(SD);return mc("onderz","Welke stap van een onderzoek is dit: "+d[0]+"?",d[1],sample(ST.filter(x=>x!==d[1]),3),cap(AR[d[1]])+" "+(d[1].endsWith("en")?"zijn ":"is ")+d[0]+".",H)}
+ if(k===3){const o=pick(OV);return mc("onderz","Welke zin is een goede onderzoeksvraag?",o[0],o[1],"Een onderzoeksvraag begint met een vraagwoord (wat, waarom, wanneer, wie of hoe) en je kunt ze onderzoeken met metingen.","Een onderzoeksvraag is een vraag, begint met een vraagwoord en is onderzoekbaar.")}
+ return fromList("onderz",OM,H);
+}
+
+/* =========================================================
+   THEMA 2 - WEET WAT JE EET
+   ========================================================= */
+/* ---------- bewerkt en onbewerkt ---------- */
+const BH="Onbewerkte voedingsmiddelen bevatten alleen van nature voorkomende voedingsstoffen. Bij bewerkte voedingsmiddelen worden er extra stoffen toegevoegd of voedingsstoffen verwijderd.";
+const ONB=["verse groenten","vers fruit","een appel","een banaan","verse spinazie","een verse zalmfilet","rauwe kipfilet","een stuk vers rundsvlees"];
+const BEW=["erwten in blik","bruin brood","snoep","yoghurt","witte rijst","pizza","chips","ketchup","kaas","salami","koekjes","cornflakes","appelsap uit brik","chocolademelk"];
+const BWK=[
+ ["groenten in conserven","toevoeging van bewaar- en smaakstoffen",["verwijdering van vezels","toevoeging van vitamines","verwijdering van vet"]],
+ ["witte rijst","verwijdering van vezels",["toevoeging van suiker","toevoeging van vitamines","toevoeging van cafeïne"]],
+ ["gevitamineerde melk","toevoeging van vitamines",["verwijdering van vezels","toevoeging van cafeïne","verwijdering van water"]],
+ ["lightroom (7 % vet in plaats van 35 %)","verwijdering van een deel van het vet",["toevoeging van vezels","toevoeging van vitamines","verwijdering van water"]],
+ ["een energiedrank","toevoeging van suiker en cafeïne",["verwijdering van suiker","toevoeging van vezels","verwijdering van water"]]
+];
+const BTF=[
+ ["Een voedingsmiddel levert precies één voedingsstof.",0,"Fout. Een voedingsmiddel levert verschillende voedingsstoffen. Alleen zuivere stoffen, zoals water of suiker, leveren maar één voedingsstof."],
+ ["De nodige hoeveelheid van elke voedingsstof is persoonsgebonden.",1,"Juist. Je lengte, geslacht, leeftijd en inspanning bepalen wat je nodig hebt."],
+ ["Snoepgoed kan gezond zijn door de extra stoffen die toegevoegd worden.",0,"Fout. Snoep blijft een sterk bewerkt voedingsmiddel uit de restgroep."],
+ ["Voor een sportactiviteit kun je de nodige energie uit onbewerkte voedingsmiddelen halen.",1,"Juist. Een banaan levert bijvoorbeeld energie voor het sporten."],
+ ["Bewerkt voedsel is altijd ongezond.",0,"Fout. Er bestaan ook gezonde bewerkte voedingsmiddelen, zoals bruin brood, volkorenpasta en tofu."],
+ ["Onbewerkt voedsel is altijd plantaardig.",0,"Fout. Vers vlees en verse vis zijn ook onbewerkt."],
+ ["De mate waarin voedingsmiddelen bewerkt zijn, verschilt.",1,"Juist. Bruin brood is licht bewerkt, snoep is sterk bewerkt."],
+ ["Onbewerkte voedingsmiddelen bevatten alleen van nature voorkomende voedingsstoffen.",1,"Juist. Dat is de definitie van onbewerkte voedingsmiddelen."]
+];
+const BD=[
+ ["Wat zijn onbewerkte voedingsmiddelen?","voedingsmiddelen die alleen van nature voorkomende voedingsstoffen bevatten",["voedingsmiddelen waaraan vitamines zijn toegevoegd","voedingsmiddelen uit een blik","alle voedingsmiddelen uit de supermarkt"],BH],
+ ["Wat gebeurt er bij bewerkte voedingsmiddelen?","er worden extra stoffen toegevoegd of voedingsstoffen verwijderd",["er verandert niets aan het voedsel","ze worden altijd gezonder","ze bevatten nooit suiker"],BH],
+ ["Welke stof wordt vaak extra toegevoegd aan bewerkte voeding?","bewaarmiddelen",["zuurstofgas","vezels uit de schil","niets"],"Aan bewerkte voeding worden vaak extra stoffen toegevoegd, zoals kleurstoffen, bewaarmiddelen, vitamines, cafeïne en zout."],
+ ["Wanneer is een bewerkt voedingsmiddel ongezonder?","afhankelijk van de hoeveelheid en de soort extra stoffen",["altijd, elk bewerkt voedingsmiddel is ongezond","nooit","alleen als het in plastic verpakt is"],"Een bewerkt voedingsmiddel is ongezonder op basis van de hoeveelheid en de soorten extra stoffen (bv. veel suiker of zout)."],
+ ["Welk voorbeeld is een gezond bewerkt voedingsmiddel?","volkorenpasta",["chips","snoep","cola"],"Volkorenpasta, bruin brood en tofu zijn bewerkt, maar toch gezond."],
+ ["Waarom verwerken sommige producenten weinig groenten in bereide maaltijden?","groenten zijn duur en bederven snel",["groenten zijn ongezond","groenten bevatten te veel suiker","dat is verboden"],"Groenten zijn duurder en bederven sneller, dus sommige producenten gebruiken er weinig."]
+];
+function bewerktQ(){
+ const k=rand(0,6);
+ if(k<2){const on=Math.random()<.5,x=pick(on?ONB:BEW);
+  return mcf("bewerkt","Is dit voedingsmiddel bewerkt of onbewerkt: "+x+"?",on?"onbewerkt":"bewerkt",["onbewerkt","bewerkt"],
+   on?cap(x)+" bevat alleen van nature voorkomende voedingsstoffen: onbewerkt.":cap(x)+" is bewerkt: er zijn stoffen toegevoegd of voedingsstoffen verwijderd.",BH)}
+ if(k===2){const b=pick(BWK);return mc("bewerkt","Welke bewerking hoort bij "+b[0]+"?",b[1],b[2],cap(b[0])+": "+b[1]+".",BH)}
+ if(k<5){const t=pick(BTF);return tf("bewerkt",t[0],t[1],t[2],BH)}
+ if(k===5){const x=pick(ONB),w=sample(BEW,3);return mc("bewerkt","Welk voedingsmiddel is onbewerkt?",x,w,cap(x)+" bevat alleen van nature voorkomende voedingsstoffen. De andere zijn bewerkt.",BH)}
+ return fromList("bewerkt",BD,BH);
+}
+
+/* ---------- voedingsstoffen ---------- */
+const SFH="Bouwstoffen: water en eiwitten. Brandstoffen: koolhydraten en vetten. Beschermstoffen: vitamines en mineralen. Daarnaast zijn er vezels.";
+const NUT=[["eiwitten","bouwstoffen"],["water","bouwstoffen"],["koolhydraten","brandstoffen"],["vetten","brandstoffen"],["vitamines","beschermstoffen"],["mineralen","beschermstoffen"]];
+const FUN=[["brandstoffen","leveren energie aan je lichaam"],["bouwstoffen","zorgen voor de opbouw en het herstel van je lichaam"],["beschermstoffen","zorgen ervoor dat je lichaam goed werkt en beschermen het"],["vezels","zorgen voor een goede vertering"]];
+const ADD=[
+ ["een energiedrank (Monster)","suiker","brandstof: levert energie"],
+ ["appelsap met extra vruchtvlees","vezels","zorgt voor een goede vertering"],
+ ["griekse yoghurt met extra eiwitten (Alpro)","eiwitten","bouwstof: opbouw en herstel van je lichaam"],
+ ["gevitamineerde melk (Milsa)","vitamines","beschermstof: laat je lichaam goed werken"]
+];
+const SFL=[
+ ["Waarom is kipfilet gezonder dan rundsvlees?","kipfilet bevat minder vet",["kipfilet bevat meer suikers","kipfilet bevat geen eiwitten","rundsvlees bevat meer vezels"],"Kipfilet en rundsvlees bevatten allebei veel eiwitten, maar kipfilet bevat minder vet."],
+ ["Waarom is een appel gezonder dan appelsap?","een appel bevat meer vezels",["appelsap bevat meer eiwitten","een appel bevat meer vet","appelsap bevat geen koolhydraten"],"In een appel zitten vezels. In appelsap zijn die grotendeels verdwenen."],
+ ["Waarom is zilvervliesrijst gezonder dan witte rijst?","zilvervliesrijst bevat meer vezels",["zilvervliesrijst bevat meer vet","witte rijst bevat meer vitamines","zilvervliesrijst bevat geen koolhydraten"],"Bij witte rijst zijn de vezels verwijderd. Zilvervliesrijst bevat ze nog."],
+ ["Waarom zijn kikkererwten een volwaardige vleesvervanger?","ze bevatten veel eiwitten",["ze bevatten veel vet","ze bevatten geen koolhydraten","ze smaken naar vlees"],"Kikkererwten bevatten veel eiwitten, net als vlees."],
+ ["Waarom zijn melkproducten belangrijk in een gezond voedingspatroon?","ze leveren calcium, een mineraal",["ze leveren veel vezels","ze bevatten geen vet","ze bevatten cafeïne"],"Melkproducten leveren calcium (een mineraal) voor sterke botten en tanden."],
+ ["Waarom kun je bruin brood een 'superfood' noemen?","het bevat eiwitten, mineralen, vezels en vitamines",["het bevat veel suiker","het bevat geen koolhydraten","het is onbewerkt"],"Bruin brood levert eiwitten, mineralen, vezels en vitamines."],
+ ["Welk voedingsmiddel bevat per 100 g het meeste eiwitten?","kipfilet",["appel","appelsap","witte rijst"],"Kipfilet bevat veel eiwitten. Fruit en fruitsap bevatten bijna geen eiwitten."],
+ ["Welk voedingsmiddel bevat per 100 g de meeste koolhydraten?","witte rijst",["kipfilet","spinazie","rundsvlees"],"Rijst bestaat vooral uit koolhydraten (zetmeel)."],
+ ["Welk voedingsmiddel bevat veel vezels?","kikkererwten",["kipfilet","rundsvlees","appelsap"],"Peulvruchten zoals kikkererwten bevatten veel vezels. Vlees bevat geen vezels."]
+];
+function stoffenQ(){
+ const k=rand(0,6),G3=["bouwstoffen","brandstoffen","beschermstoffen"];
+ if(k<2){const n=pick(NUT);const w=n[0]==="water";return mcf("stoffen","Tot welke groep voedingsstoffen "+(w?"behoort ":"behoren ")+n[0]+"?",n[1],G3,cap(n[0])+(w?" hoort":" horen")+" bij de "+n[1]+". "+SFH,SFH)}
+ if(k===2){const f=pick(FUN);return mc("stoffen","Wat doen "+f[0]+"?",f[1],FUN.filter(x=>x!==f).map(x=>x[1]),cap(f[0])+" "+f[1]+".",SFH)}
+ if(k===3){const g=pick(G3),pair=NUT.filter(n=>n[1]===g).map(n=>n[0]).join(" en ");
+  const all=G3.map(x=>NUT.filter(n=>n[1]===x).map(n=>n[0]).join(" en "));
+  return mc("stoffen","Welke voedingsstoffen zijn "+g+"?",pair,all.filter(x=>x!==pair).concat(["vezels en suikers"]),cap(pair)+" zijn "+g+".",SFH)}
+ if(k===4){const a=pick(ADD),s=Math.random()<.5;
+  if(s)return mc("stoffen","Welke stof werd extra toegevoegd aan "+a[0]+"?",a[1],ADD.filter(x=>x!==a).map(x=>x[1]),"Aan "+a[0]+" werd "+a[1]+" toegevoegd. Functie: "+a[2]+".",SFH);
+  return mc("stoffen","Aan "+a[0]+" werden extra "+a[1]+" toegevoegd. Wat is de functie daarvan?",a[2],ADD.filter(x=>x!==a).map(x=>x[2]),cap(a[1])+": "+a[2]+".",SFH)}
+ return fromList("stoffen",SFL,SFH);
+}
+
+/* ---------- etiketten en rekenen ---------- */
+const FOOD={kaas:{e:24,v:28,k:0,s:0},ketchup:{e:1.2,v:0.1,k:23.2,s:22.8},salami:{e:22,v:31,k:2.5,s:0.5},koekjes:{e:4.6,v:25,k:65.6,s:39.9}};
+const DR=[["cola",21],["appelsap uit brik",22],["sinaasappelsap uit brik",22],["chocolademelk",26],["limonade",20],["versgeperst appelsap",20],["ijsthee",16],["fruitsap",23]];
+const ZH="m(zetmeel) = m(koolhydraten) − m(suikers).";
+function etiketQ(){
+ const k=rand(0,8);
+ if(k<2){
+  let nm,kh,su;
+  if(Math.random()<.4){nm=pick(["ketchup","koekjes"]);kh=FOOD[nm].k;su=FOOD[nm].s}
+  else{nm=pick(["ontbijtgranen","mueslirepen","crackers","volkorenbrood","rijstwafels"]);kh=rand(300,800)/10;su=clean(rand(5,Math.floor(kh*5))/10)}
+  const z=clean(kh-su);
+  return num("etiket",{instr:"Bereken met de voedingswaardetabel.",ctx:"Voedingswaarden van "+nm+" per 100 g:",
+   html:tbl(["Per 100 g",""],[["Koolhydraten",fmt(kh)+" g"],["waarvan suikers",fmt(su)+" g"]],null,"lbl"),
+   show:"Hoeveel gram zetmeel zit er in 100 g "+nm+"?",pre:"m(zetmeel)",bl:[{u:"g",v:z}],hint:[ZH],
+   expl:"m(zetmeel) = m(koolhydraten) − m(suikers) = "+fmt(kh)+" g − "+fmt(su)+" g = "+fmt(z)+" g."});
+ }
+ if(k===2)return mc("etiket","Hoe bepaal je de hoeveelheid zetmeel met een voedingsetiket?","m(zetmeel) = m(koolhydraten) − m(suikers)",["m(zetmeel) = m(koolhydraten) + m(suikers)","m(zetmeel) = m(suikers) − m(koolhydraten)","m(zetmeel) = m(vetten) − m(suikers)"],"Koolhydraten bestaan uit suikers en zetmeel. Trek de suikers af van de koolhydraten.",ZH);
+ if(k<5){
+  const d=pick(DR),g=Math.max(3,d[1]+rand(-3,3)),kl=Math.round(g/3);
+  return num("etiket",{instr:"Bereken. Rond af naar volledige klontjes.",ctx:"Een glas "+d[0]+" bevat "+g+" g suiker. Een klontje suiker heeft een massa van 3 g.",
+   show:"Hoeveel klontjes suiker zitten er in het glas?",pre:"aantal klontjes",bl:[{u:"",v:kl}],hint:["Aantal klontjes = m(suiker) : m(klontje). m(klontje) = 3 g. Rond af naar een geheel getal."],
+   expl:g+" g : 3 g = "+(g%3?fx(g/3,2)+" ≈ "+kl:kl)+" klontjes."});
+ }
+ if(k===5){
+  const d=pick(["cola","limonade","appelsap","ijsthee"]),p=rand(6,11),V=pick([200,250,330,500]),t=clean(p*V/100);
+  return num("etiket",{ctx:d.charAt(0).toUpperCase()+d.slice(1)+" bevat "+p+" g suiker per 100 ml.",show:"Hoeveel gram suiker zit er in "+V+" ml "+d+"?",pre:"m(suiker)",bl:[{u:"g",v:t,tol:.05}],
+   hint:["De hoeveelheid staat per 100 ml. Deel het volume door 100 en vermenigvuldig met de hoeveelheid per 100 ml."],
+   expl:V+" ml is "+fmt(V/100)+" keer 100 ml. "+fmt(V/100)+" · "+p+" g = "+fmt(t)+" g suiker."});
+ }
+ if(k===6){
+  const it=pick([["chips","vet",rand(28,36),28,"bevatten"],["pizza","vet",rand(8,14),250,"bevat"],["ontbijtgranen","suikers",rand(10,30),30,"bevatten"],["chips","zout",pick([1,1.5,2]),28,"bevatten"]]);
+  const a=clean(it[2]*it[3]/100);
+  return num("etiket",{ctx:cap(it[0])+" "+it[4]+" "+fmt(it[2])+" g "+it[1]+" per 100 g. Een portie "+it[0]+" is "+it[3]+" g.",show:"Hoeveel gram "+it[1]+" zit er in één portie?",pre:"m("+it[1]+")",bl:[{u:"g",v:a,tol:.06}],
+   hint:["Een portie is vaak kleiner dan 100 g. Reken eerst uit hoeveel per gram, of deel de portie door 100 en vermenigvuldig."],
+   expl:fmt(it[2])+" g · "+it[3]+" : 100 = "+fmt(a)+" g "+it[1]+" per portie."});
+ }
+ if(k===7){
+  const prop=pick([["eiwitten","e","het meeste"],["vetten","v","het meeste"],["koolhydraten","k","de meeste"],["suikers","s","de meeste"],["vetten","v","het minste"]]);
+  const names=Object.keys(FOOD),most=prop[2]!=="het minste";
+  const best=names.reduce((a,b)=>most?(FOOD[b][prop[1]]>FOOD[a][prop[1]]?b:a):(FOOD[b][prop[1]]<FOOD[a][prop[1]]?b:a));
+  const q=mcf("etiket","Welk voedingsmiddel bevat per 100 g "+prop[2]+" "+prop[0]+"?",best,names,cap(best)+" bevat "+fmt(FOOD[best][prop[1]])+" g "+prop[0]+" per 100 g.","Zoek de rij "+prop[0]+" en vergelijk de getallen.");
+  q.instr="Bekijk de voedingswaarden per 100 g.";
+  q.html=tbl(["/100 g"].concat(names),[["eiwitten","e"],["vetten","v"],["koolhydraten","k"],["suikers","s"]].map(r=>[r[0]].concat(names.map(n=>(n==="salami"&&r[1]==="s"?"< 0,5":fmt(FOOD[n][r[1]]))+" g"))),null,"lbl");
+  return q;
+ }
+ return fromList("etiket",[
+  ["Een reep Kinder Bueno (1 portie = 21,5 g) bevat 8,9 g suiker. Hoeveel klontjes suiker van 3 g is dat ongeveer?","3 klontjes",["1 klontje","9 klontjes","27 klontjes"],"8,9 g : 3 g ≈ 3 klontjes."],
+  ["Een reep Kinder Bueno bevat 10,6 g koolhydraten, waarvan 8,9 g suikers. Hoeveel zetmeel is dat?","1,7 g",["19,5 g","8,9 g","10,6 g"],"m(zetmeel) = m(koolhydraten) − m(suikers) = 10,6 g − 8,9 g = 1,7 g."],
+  ["Wat is een portie op een voedingsetiket meestal?","een stuk kleiner dan je zou denken",["altijd 100 g","het hele pak","altijd de helft van het pak"],"Bv. een portie pizza is 250 g, ontbijtgranen 30 g en chips 28 g."],
+  ["Per hoeveel worden voedingsstoffen op veel verpakkingen uitgedrukt?","per 100 g en/of per portie",["per kilogram","per verpakking van 1 liter","per hap"],"Op veel etiketten staan de voedingsstoffen per 100 g en per portie."]
+ ]);
+}
+
+/* ---------- voedings- en bewegingsdriehoek ---------- */
+const ZONE=["groene zone: meer","oranje zone: minder","rode cirkel: zo weinig mogelijk (restgroep)"];
+const ZI=[["groenten",0],["fruit",0],["volkorenbrood",0],["peulvruchten zoals kikkererwten",0],["ongezouten noten",0],["rood vlees zoals rundsvlees",1],["boter",1],["chips",2],["snoep",2],["cola",2],["frietjes",2],["chocomousse",2],["koekjes",2],["salami",2],["rode wijn",2],["een Kinder Bueno",2]];
+const UP=["Eet in verhouding meer plantaardige dan dierlijke voeding.","Vermijd sterk bewerkte voeding zo veel mogelijk.","Verspil geen voeding en matig je consumptie."];
+const UPW=["Eet in verhouding meer dierlijke dan plantaardige voeding.","Kies zo veel mogelijk sterk bewerkte voeding.","Eet zoveel je kunt, verspilling is niet erg.","Drink vooral frisdrank."];
+const DH="De voedingsdriehoek: drink vooral water. Groene zone: meer. Oranje zone: minder. Rode cirkel (restgroep): zo weinig mogelijk.";
+const DL=[
+ ["Wat drink je volgens de voedingsdriehoek vooral?","water",["fruitsap","melk","sportdrank"],"Bovenaan de voedingsdriehoek staat: drink vooral water."],
+ ["Hoe ga je om met voedingsmiddelen uit de restgroep?","je eet ze zo weinig mogelijk",["je eet ze elke dag","je eet er zoveel mogelijk van","je vervangt er je ontbijt door"],"De restgroep (rode cirkel) heb je niet nodig. Eet er zo weinig mogelijk van."],
+ ["Waarom hoort een Kinder Bueno bij de restgroep?","het is sterk bewerkt en bevat veel suiker en vet",["het bevat te veel vezels","het is onbewerkt","het bevat geen energie"],"Een Kinder Bueno is sterk bewerkt en bevat veel suiker en (verzadigd) vet."],
+ ["Wat is de Nutri-Score?","een kleur en een letter die de voedingswaardetabel visueel weergeven",["de prijs van een product","de houdbaarheidsdatum","het aantal calorieën per portie"],"De Nutri-Score is een visuele weergave van de voedingswaardetabel met een kleur en een letter."],
+ ["Welke Nutri-Score heeft de beste gezondheidswaarde?","A (donkergroen)",["E (rood)","C (geel)","B (lichtgroen)"],"Een donkergroen A-label is het gezondst. Een rood E-label is het minst gezond."],
+ ["Welke Nutri-Score heeft de slechtste gezondheidswaarde?","E (rood)",["A (donkergroen)","C (geel)","D (oranje)"],"Een rood E-label heeft de slechtste gezondheidswaarde."],
+ ["Waarvoor gebruik je de Nutri-Score?","om producten binnen dezelfde productgroep te vergelijken",["om te weten hoe lang iets houdbaar is","om de prijs te vergelijken","om te weten waar het product gemaakt is"],"De Nutri-Score toont welke voedingsmiddelen binnen een productgroep gezonder zijn."],
+ ["Waarvoor dient de bewegingsdriehoek?","het is een hulpmiddel om meer te bewegen",["het toont wat je moet eten","het toont hoeveel je moet slapen","het is een sportwedstrijd"],"De bewegingsdriehoek is een goede tool om tot meer bewegen te komen."],
+ ["Welke mix vraagt een gezonde levensstijl volgens de bewegingsdriehoek?","een gezonde mix van bewegen, staan en zitten",["zoveel mogelijk zitten","alleen sporten in het weekend","alleen staan"],"Een gezonde levensstijl vraagt naast gezonde voeding een gezonde mix van bewegen, staan en zitten."],
+ ["Wat raadt de bewegingsdriehoek aan als je lang zit?","elke 30 minuten even rechtstaan",["elk uur een snack eten","elke 2 uur een dutje doen","niets, zitten is gezond"],"Elke 30 minuten even rechtstaan: elke stap telt."],
+ ["Hoeveel minuten per week moet je volgens de aanbeveling minstens bewegen?","150 minuten",["15 minuten","50 minuten","1 500 minuten"],"Minstens 150 minuten per week bewegen wordt aanbevolen."],
+ ["Waarom is regelmatig bewegen belangrijk?","je verbrandt energie, je conditie verbetert en het risico op hartziekten daalt",["je hoeft dan niet meer gezond te eten","je wordt er altijd zwaarder van","het heeft geen effect"],"Bewegen verbrandt energie, verbetert je conditie en verkleint het risico op hart- en vaatziekten."],
+ ["Wat zijn de twee kenmerken van een gezonde levensstijl?","gezonde voeding en voldoende beweging",["veel eten en weinig slapen","alleen sporten","alleen lightproducten eten"],"Een gezonde levensstijl = gezonde voeding + voldoende beweging."],
+ ["Wanneer is je energie in balans?","als de energie die je opneemt even groot is als de energie die je verbruikt",["als je meer eet dan je beweegt","als je niets eet","als je meer beweegt dan je eet, altijd"],"Energie in (eten en drinken) = energie uit (verbranding en beweging)."],
+ ["Wat hoort bij gezonde voeding volgens de mindmap?","variatie, vooral onbewerkte voeding, focus op groenten en fruit en voldoende water",["vooral bewerkte voeding en frisdrank","elke dag hetzelfde eten","zo weinig mogelijk water drinken"],"Gezonde voeding: variatie, vooral onbewerkte voedingsmiddelen, focus op groenten en fruit, voldoende water drinken."]
+];
+function driehoekQ(){
+ const k=rand(0,6);
+ if(k<3){const z=pick(ZI);return mcf("driehoek","Waar hoort dit in de voedingsdriehoek: "+z[0]+"?",ZONE[z[1]],ZONE,cap(z[0])+": "+ZONE[z[1]]+".",DH)}
+ if(k===3){const c=pick(UP);return mc("driehoek","Wat is een van de drie uitgangspunten van de voedingsdriehoek?",c,sample(UPW,3),"De drie uitgangspunten: eet in verhouding meer plantaardige dan dierlijke voeding, vermijd sterk bewerkte voeding zo veel mogelijk en verspil geen voeding en matig je consumptie. Drink bovendien vooral water.",DH)}
+ if(k===4){const pos=Math.random()<.5,P=["eiwitten","vezels","fruit, groenten en noten"],N=["energie","suikers","verzadigde vetten","zout"];
+  const c=pick(pos?P:N),w=sample(pos?N:P,3);
+  return mc("driehoek","Welke eigenschap telt "+(pos?"POSITIEF":"NEGATIEF")+" mee in de Nutri-Score?",c,w,"Positief: het gehalte aan eiwitten, vezels, fruit, groenten en noten. Negatief: het gehalte aan energie, suikers, verzadigde vetten en zout.","Gezonde stoffen tellen positief, stoffen waarvan je te veel kunt binnenkrijgen tellen negatief.")}
+ return fromList("driehoek",DL,DH);
+}
+
+/* ---------- gezonde keuzes ---------- */
+const KH="Kies vooral onbewerkte voeding, groenten en fruit, volkoren in plaats van wit, en drink water.";
+const SW=[
+ ["Je eet een hamburger met frietjes en cola. Welke verandering maakt de maaltijd gezonder?","drink water in plaats van cola",["neem een grotere portie frietjes","drink een milkshake in plaats van cola","neem een extra hamburger"],"Cola bevat veel suiker. Water is de gezondste drank."],
+ ["Je eet een hamburger met frietjes. Welke verandering maakt de maaltijd gezonder?","kies een salade in plaats van frietjes",["neem extra mayonaise","kies chips in plaats van frietjes","neem een dubbele hamburger"],"Groenten zijn gezonder dan gefrituurde frietjes."],
+ ["Een ontbijt bestaat uit een croissant, cornflakes met suiker en fruitsap. Welke verandering maakt het gezonder?","eet een stuk fruit in plaats van fruitsap te drinken",["drink twee glazen fruitsap","eet een extra croissant","doe chocopasta op de croissant"],"Een stuk fruit bevat vezels en minder suiker dan fruitsap."],
+ ["Seb eet wit brood met chocopasta. Wat is gezonder?","volkorenbrood met vers beleg zoals kaas of groenten",["wit brood met extra chocopasta","een croissant","een koek"],"Volkorenbrood bevat meer vezels en vers beleg minder suiker."],
+ ["Seb eet 's avonds een kommetje chips. Wat is een gezondere snack?","groenten of een stuk fruit",["een zak snoep","een glas cola","een chocoladereep"],"Chips hoort bij de restgroep. Groenten en fruit staan in de groene zone."],
+ ["Seb drinkt 's avonds een glas cola. Wat drinkt hij beter?","water",["fruitsap uit brik","chocolademelk","limonade"],"Water bevat geen suiker. De voedingsdriehoek zegt: drink vooral water."],
+ ["Na het eten neemt Seb chocomousse als dessert. Wat is gezonder?","yoghurt of een stuk fruit",["een tweede chocomousse","een stuk taart","een zak snoep"],"Chocomousse hoort bij de restgroep. Yoghurt of fruit is gezonder."],
+ ["Je ontbijt met cornflakes met suiker. Wat is een gezondere keuze?","muesli zonder toegevoegde suiker",["chocoladekoekjes","een croissant","cornflakes met extra suiker"],"Muesli zonder suiker bevat meer vezels en minder suiker."]
+];
+const MAR=["chips","rode wijn","cola","softijs","een appelflap","een snoepje","salami (droge worst)"],MARG=["meergranenbrood","gebakken champignons","groene thee","water"];
+const KL=[
+ ["Waarom sla je het ontbijt beter niet over?","je hebt energie nodig om de dag goed te starten",["dan eet je 's middags minder","ontbijt bevat geen voedingsstoffen","dan slaap je beter"],"Een ontbijt geeft je energie om de dag te starten."],
+ ["Amelia maakt zich klaar voor de voetbaltraining. Wat eet ze best?","koolhydraatrijk voedsel zoals pasta of een banaan",["een zak chips","een vette hamburger","niets, dan is ze lichter"],"Koolhydraten zijn brandstoffen: ze leveren energie om te bewegen."],
+ ["Wat drinkt Amelia best voor en tijdens het sporten?","water",["cola","een energiedrank","chocolademelk"],"Als je sport, drink je extra water."],
+ ["Welk voedsel vermijdt Amelia best voor de training?","vettig voedsel",["water","fruit","pasta"],"Vettig voedsel ligt zwaar op de maag. Voor het sporten kies je lichte maaltijden."],
+ ["Waar let je op als je sport, volgens de mindmap?","extra water, lichte maaltijden en extra energie",["extra snoep en frisdrank","zo weinig mogelijk drinken","een zware maaltijd vlak voor het sporten"],"Bij sporten: extra water, lichte maaltijden en extra energie voor het sporten."],
+ ["Zijn lightproducten altijd gezonder?","nee, het vet wordt soms vervangen door andere stoffen zoals suiker",["ja, light betekent altijd gezond","ja, ze bevatten nooit suiker","nee, ze bevatten altijd meer vet"],"Lightproducten bevatten minder vet of suiker, maar er worden soms andere stoffen toegevoegd. Vergelijk altijd het etiket."],
+ ["Waarom is een liter cola zero per dag toch ongezond?","de suiker is vervangen door zoetstoffen, waardoor je zin in zoet blijft houden",["cola zero bevat meer suiker dan gewone cola","cola zero bevat veel vet","cola zero bevat te veel vezels"],"In cola zero zitten zoetstoffen in plaats van suiker. Het blijft een bewerkte frisdrank uit de restgroep."],
+ ["Waarom is verse spaghettisaus beter dan een bereide saus uit de winkel?","er zitten geen extra bewaar- en smaakstoffen in en je kunt zelf meer groenten toevoegen",["een bereide saus bevat meer groenten","verse saus bevat meer zout","een bereide saus is onbewerkt"],"Zelf koken: minder zout en bewaarmiddelen en meer groenten."],
+ ["Hoe kun je in de supermarkt snel een gezondere keuze maken binnen een productgroep?","kijk naar de Nutri-Score",["kies de mooiste verpakking","kies altijd het goedkoopste product","neem het grootste pak"],"De Nutri-Score toont welke producten binnen een productgroep gezonder zijn."],
+ ["Waarom zou je kunnen denken dat een Kinder Bueno gezond is?","op de verpakking staan een glas melk en hazelnoten",["er staat een Nutri-Score A op","het is onbewerkt","het bevat geen suiker"],"De verpakking toont melk en noten, maar het product bevat veel suiker en vet."],
+ ["Waarom drinken jongeren minder gesuikerde frisdrank dan vroeger?","door campagnes en omdat frisdrank minder te koop is, bv. op school",["omdat frisdrank duurder is dan water","omdat cola verboden is","omdat frisdrank geen suiker meer bevat"],"Bewustmaking (campagnes) en minder beschikbaarheid (bv. niet meer verkocht op school)."]
+];
+function keuzesQ(){
+ const k=rand(0,5);
+ if(k<2)return fromList("keuzes",SW,KH);
+ if(k===2){const c=pick(MAR);const q=mc("keuzes","Welk voedingsmiddel uit het eetdagboek van Marlou hoort bij de restgroep?",c,sample(MARG,3),cap(c)+" hoort bij de restgroep (zo weinig mogelijk). De andere passen in een gezond voedingspatroon.",DH);
+  q.ctx="Marlou houdt een eetdagboek bij. Ze eet en drinkt onder meer: meergranenbrood, gebakken champignons, groene thee, water en "+c+".";return q}
+ return fromList("keuzes",KL,KH);
+}
+
+/* =========================================================
+   THEMA 3 - IN HET KLEIN
+   ========================================================= */
+/* ---------- verdubbelingstijd ---------- */
+const ORG=[["E. coli",20],["een bacteriesoort",10],["een bacteriesoort",30],["een darmbacterie",60],["een gistcel",90],["een bacteriesoort",120],["een bacteriesoort",180]];
+const p2=n=>Math.pow(2,n);
+function tm(m){return m%60===0&&Math.random()<.5?{t:fmt(m/60)+" h",c:fmt(m/60)+" h = "+m+" min. "}:{t:m+" min",c:""}}
+const startTxt=N0=>N0===1?"één cel":N0+" cellen";
+function growExpr(N0,n){const N=N0*p2(n);return N0===1?"2"+sup(n)+" = "+fmt(N):N0+" · 2"+sup(n)+" = "+N0+" · "+fmt(p2(n))+" = "+fmt(N)}
+const GRH="Na elke verdubbelingstijd verdubbelt het aantal. Aantal delingen = tijd : verdubbelingstijd. Aantal cellen = startaantal · 2ⁿ.";
+function gnum(instr,ctx,show,pre,u,v,expl,hint){return{type:"num",topic:"groei",instr,ctx,show,pre,bl:[{u,v}],expl,hint:[hint||GRH]}}
+function expGraph(){
+ const pts=[],path=[];for(let t=0;t<=200;t+=20)pts.push([t,p2(t/20)]);for(let t=0;t<=200;t+=4)path.push([t,p2(t/20)]);
+ return graph({xmax:200,xstep:50,ymax:1200,ystep:200,xlab:"t (min)",ylab:"aantal micro-organismen",path,pts,aria:"Grafiek van het aantal micro-organismen in functie van de tijd: de kromme stijgt eerst traag en daarna steeds sneller"});
+}
+const GC=[
+ ["Wat is de verdubbelingstijd?","de tijd waarin een micro-organisme groeit en zich in tweeën deelt",["de tijd tot alle bacteriën dood zijn","de helft van de levensduur van een cel","de tijd die een bacterie nodig heeft om te bewegen"],"De verdubbelingstijd is de tijdsduur waarin een eencellig micro-organisme groeit en zich in tweeën deelt. Daarna is het aantal verdubbeld."],
+ ["Wat doet een eencellig micro-organisme dat voldoende voeding krijgt?","het groeit eerst en deelt zich daarna in tweeën",["het deelt zich meteen in vier","het stopt met groeien","het smelt samen met een andere cel"],"Met voldoende voeding groeit de cel eerst en deelt ze zich daarna in tweeën."],
+ ["Waarvan hangt de verdubbelingstijd af?","van de soort micro-organisme en de groeicondities",["alleen van het uur van de dag","van de grootte van het labo","ze is voor alle micro-organismen gelijk"],"De verdubbelingstijd hangt sterk af van de soort micro-organisme en van de groeicondities."],
+ ["Hoe lang is de verdubbelingstijd van de meeste bacteriën?","één tot drie uur",["één tot drie seconden","één tot drie weken","één tot drie jaar"],"De meeste bacteriën verdubbelen in één tot drie uur. Sommige al na tien minuten, andere soorten doen er enkele dagen over."],
+ ["Hoe noem je groei waarbij het aantal telkens in dezelfde tijd verdubbelt?","exponentiële groei",["rechtlijnige groei","omgekeerd evenredige groei","constante groei"],"Verdubbelt het aantal telkens in dezelfde tijd, dan spreek je van exponentiële groei."],
+ ["Waarom is het verband tussen tijd en aantal bacteriën niet recht evenredig?","het aantal verdubbelt telkens in dezelfde tijd, dus de grafiek is geen rechte",["het aantal daalt met de tijd","tijd en aantal zijn omgekeerd evenredig","de grafiek is een halfrechte uit de oorsprong"],"Bij recht evenredig komt er telkens evenveel bij. Bij bacteriën verdubbelt het aantal telkens: de grafiek is een kromme die steeds steiler wordt."],
+ ["Hoe verloopt de grafiek van het aantal bacteriën in functie van de tijd?","eerst stijgt het aantal traag, daarna steeds sneller",["het aantal stijgt telkens even snel","eerst snel, daarna steeds trager","het aantal daalt"],"In het begin stijgt het aantal maar traag. Vanaf een bepaald tijdstip stijgt het zeer sterk: exponentiële groei."],
+ ["Welk micro-organisme gebruik je om brood te bakken?","bakkersgist",["schimmel uit compost","een darmbacterie","E. coli"],"Bakkersgist is een eencellige gist. Er bestaan ook biergist en wijngist."]
+];
+function groeiQ(){
+ const k=rand(0,11),o=pick(ORG),on=o[0],T=o[1],b=tm(T);
+ switch(k){
+ case 0:{const N0=pick([1,1,1,2,3,5,10,100]),n=N0===1?pick([3,4,5,6,7,8,9,10,11,12,15,20]):rand(2,10);
+  return gnum("Bereken.",(N0===1?"Eén bacterie":"Je start met "+N0+" bacteriën. Elke bacterie")+" deelt zich telkens in twee.","Hoeveel bacteriën zijn er na "+n+" delingen?","aantal","bacteriën",N0*p2(n),"Na "+n+" delingen: "+growExpr(N0,n)+" bacteriën.","Na elke deling verdubbelt het aantal. Na n delingen heb je 2ⁿ keer zoveel bacteriën.")}
+ case 1:{const n=rand(2,T>=120?5:8),N0=pick([1,1,2,5,10,100]),t=n*T,a=tm(t);
+  return gnum("Bereken.",cap(on)+" heeft een verdubbelingstijd van "+b.t+". Je start met "+startTxt(N0)+".","Hoeveel cellen zijn er na "+a.t+"?","aantal","cellen",N0*p2(n),a.c+b.c+t+" min : "+T+" min = "+n+" delingen. Aantal cellen: "+growExpr(N0,n)+".","Bereken eerst het aantal delingen: tijd : verdubbelingstijd. Zet beide tijden in dezelfde eenheid.")}
+ case 2:{const n=rand(2,T>=120?6:10),t=n*T,a=tm(t);
+  return gnum("Bereken.",cap(on)+" heeft een verdubbelingstijd van "+b.t+".","Hoeveel keer deelt de cel zich in "+a.t+"?","aantal delingen","",n,a.c+b.c+t+" min : "+T+" min = "+n+" delingen.","Aantal delingen = tijd : verdubbelingstijd. Zet beide tijden in dezelfde eenheid.")}
+ case 3:{const T2=pick([10,20,30,60,90]),n=rand(2,6),N0=pick([1,2,5,10]),N=N0*p2(n),t=n*T2,a=tm(t);
+  return gnum("Bereken.","Een bacteriekolonie groeit in "+a.t+" van "+(N0===1?"één bacterie":N0+" bacteriën")+" naar "+fmt(N)+" bacteriën.","Wat is de verdubbelingstijd?","verdubbelingstijd","min",T2,
+   (N0===1?fmt(N):fmt(N)+" : "+N0+" = "+fmt(p2(n)))+" = 2"+sup(n)+", dus de bacteriën zijn "+n+" keer verdubbeld. "+a.c+"Verdubbelingstijd = "+t+" min : "+n+" = "+T2+" min.","Hoeveel keer is het aantal verdubbeld? Deel dan de totale tijd door dat aantal.")}
+ case 4:{const n=rand(2,8),N0=pick([1,1,2,5,10]),N=N0*p2(n);
+  return gnum("Bereken.",cap(on)+" heeft een verdubbelingstijd van "+b.t+". Je start met "+startTxt(N0)+".","Na hoeveel minuten zijn er "+fmt(N)+" cellen?","tijd","min",n*T,
+   (N0===1?fmt(N):fmt(N)+" : "+N0+" = "+fmt(p2(n)))+" = 2"+sup(n)+", dus "+n+" delingen. "+b.c+n+" · "+T+" min = "+n*T+" min.","Hoeveel keer moet het aantal verdubbelen? Vermenigvuldig dat met de verdubbelingstijd.")}
+ case 5:{const Tt=pick([10,20,30]),N0=pick([1,1,2,3,5]),rows=[0,1,2,3,4,5].map(i=>[i*Tt,N0*p2(i)]),r=rand(1,5),ci=Math.random()<.25?0:1,ans=rows[r][ci];
+  const q=gnum("Vul de ontbrekende waarde in de tabel aan.","De tabel toont hoe een kolonie micro-organismen groeit.","",ci?"ontbrekend aantal":"ontbrekende tijd",ci?"":"min",ans,
+   ci?"Om de "+Tt+" min verdubbelt het aantal: "+fmt(rows[r-1][1])+" · 2 = "+fmt(ans)+".":"Telkens als het aantal verdubbelt, komt er "+Tt+" min bij: "+rows[r-1][0]+" min + "+Tt+" min = "+ans+" min.",
+   "Zoek eerst de verdubbelingstijd: hoeveel tijd zit er tussen twee rijen? In elke rij verdubbelt het aantal.");
+  q.html=tbl(["t (min)","aantal micro-organismen"],rows,[r,ci]);q.show=null;return q}
+ case 6:{const n=rand(2,12),N=p2(n);
+  return gnum("Schrijf als macht van 2.","",fmt(N)+" = 2ⁿ. Wat is n?","n","",n,"2"+sup(n)+" = "+fmt(N)+": je vermenigvuldigt "+n+" keer 2 met elkaar.","2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16 ... Verdubbel tot je het getal bereikt en tel de stappen.")}
+ case 7:{const n=rand(2,6),c=String(p2(n));
+  return mc("groei","Na "+n+" verdubbelingstijden is het aantal bacteriën ... keer zo groot.",c,[n,2*n,n*n,p2(n)+2,p2(n-1)].map(String),"Elke verdubbelingstijd verdubbelt het aantal: 2"+sup(n)+" = "+c+".",GRH)}
+ case 8:{const A=["recht evenredig","omgekeerd evenredig","een ander verband: exponentiële groei"];
+  const q=mcf("groei","Welk verband is er tussen de tijd en het aantal micro-organismen?",A[2],A,"Het aantal verdubbelt telkens in dezelfde tijd. De grafiek is geen rechte en geen hyperbool: het is exponentiële groei.","Recht evenredig is een halfrechte uit de oorsprong, omgekeerd evenredig een hyperbool. Lijkt deze grafiek op een van de twee?");
+  q.instr="Bekijk de grafiek.";q.ctx="E. coli heeft een verdubbelingstijd van 20 min. De grafiek toont het aantal bacteriën.";q.html=expGraph();return q}
+ case 9:{const q=mc("groei","Welke grafiek toont exponentiële groei?",mini("exp"),["lin","hyp","off"].map(mini),"Bij exponentiële groei stijgt de kromme eerst traag en daarna steeds sneller.","Het aantal stijgt eerst traag en daarna steeds sneller.");
+  q.svgOpts=true;q.corDesc="een kromme die eerst traag en dan steeds sneller stijgt";q.instr="Bekijk de vier grafieken.";return q}
+ default:return fromList("groei",GC,GRH);
+ }
+}
+
+/* ---------- microscoop ---------- */
+const MH="Totale vergroting = vergroting van het oculair × vergroting van het objectief. Waargenomen grootte = echte grootte × vergroting.";
+const STP=["Zet de voorwerpstafel omlaag en zet de lamp van de microscoop aan.","Leg het preparaat op de voorwerpstafel en klem het vast.","Kies het objectief met de laagste vergroting.","Draai met de grove instelschroef tot 1 mm van de voorwerpslens.","Kijk in de ooglens en draai de grove instelschroef omlaag om scherp te stellen.","Gebruik de fijne instelschroef voor de beste scherpte."];
+const SPH="Volgorde: 1 stafel omlaag en lamp aan → 2 preparaat vastklemmen → 3 laagste vergroting → 4 grove schroef tot 1 mm → 5 in de ooglens kijken en scherpstellen met de grove schroef → 6 fijne schroef.";
+const MCL=[
+ ["Hoe noem je de bovenste lens van een microscoop, waar je in kijkt?","het oculair",["het objectief","de voorwerpstafel","de instelschroef"],"Het oculair (de ooglens) is de bovenste lens."],
+ ["Hoe noem je de onderste lens van een microscoop, vlak boven het preparaat?","het objectief",["het oculair","de lamp","de grove instelschroef"],"Het objectief is de onderste lens, dicht bij het preparaat."],
+ ["Hoe bereken je de totale vergroting van een microscoop?","vergroting van het oculair × vergroting van het objectief",["oculair + objectief","objectief − oculair","oculair : objectief"],MH],
+ ["Waarom heb je een microscoop nodig om micro-organismen te bekijken?","ze zijn te klein om met het blote oog te zien",["ze zijn te snel","ze zijn doorzichtig in een microscoop","ze bestaan alleen in een labo"],"Micro-organismen zijn heel klein (bv. 0,010 mm) en onzichtbaar met het blote oog."],
+ ["Met welk objectief begin je altijd?","het objectief met de laagste vergroting",["het objectief met de hoogste vergroting","het maakt niet uit","zonder objectief"],"Je begint altijd met de laagste vergroting. Zo vind je het preparaat het makkelijkst."],
+ ["Waarvoor gebruik je de fijne instelschroef?","om het beeld zo scherp mogelijk te stellen",["om de lamp aan te zetten","om het preparaat vast te klemmen","om een ander objectief te kiezen"],"Met de fijne instelschroef stel je het beeld optimaal scherp. Dat is de laatste stap."]
+];
+function microQ(){
+ const k=rand(0,6);
+ if(k<2){const oc=pick([5,10,15]),ob=pick([4,10,40,100]);
+  return num("micro",{ctx:"Een microscoop heeft een oculair van "+oc+"× en een objectief van "+ob+"×.",show:"Wat is de totale vergroting?",pre:"vergroting",bl:[{u:"×",v:oc*ob}],hint:[MH],expl:oc+" × "+ob+" = "+oc*ob+". Het beeld is "+oc*ob+" keer vergroot."})}
+ if(k===2){const r=pick([0.002,0.005,0.01,0.02,0.05]),V=pick([40,100,400]),s=clean(r*V);
+  return num("micro",{ctx:"Een micro-organisme is "+fmt(r)+" mm groot. Je bekijkt het met een vergroting van "+V+"×.",show:"Hoe groot zie je het micro-organisme?",pre:"waargenomen grootte",bl:[{u:"mm",v:s}],hint:[MH],expl:fmt(r)+" mm × "+V+" = "+fmt(s)+" mm."})}
+ if(k===3){const r=pick([0.002,0.005,0.01,0.02,0.05]),V=pick([40,100,400]),s=clean(r*V);
+  return num("micro",{ctx:"Met een vergroting van "+V+"× zie je een bacterie van "+fmt(s)+" mm.",show:"Hoe groot is de bacterie echt?",pre:"echte grootte",bl:[{u:"mm",v:r}],hint:["Echte grootte = waargenomen grootte : vergroting."],expl:fmt(s)+" mm : "+V+" = "+fmt(r)+" mm."})}
+ if(k===4){const t=rand(0,2);
+  if(t===0)return mc("micro","Wat is de eerste stap om een preparaat onder de microscoop te bekijken?",STP[0],[STP[2],STP[4],STP[5]],"Eerst zet je de voorwerpstafel omlaag en de lamp aan. "+SPH,SPH);
+  if(t===1)return mc("micro","Wat is de laatste stap om een preparaat onder de microscoop te bekijken?",STP[5],[STP[0],STP[3],STP[1]],"Als laatste gebruik je de fijne instelschroef voor de beste scherpte. "+SPH,SPH);
+  const i=rand(0,4);return mc("micro","Welke stap komt na: "+STP[i].charAt(0).toLowerCase()+STP[i].slice(1,-1)+"?",STP[i+1],sample(STP.filter((s,j)=>j!==i&&j!==i+1),3),SPH,SPH)}
+ return fromList("micro",MCL,MH);
+}
+
+/* ---------- groei van micro-organismen ---------- */
+const OH="Micro-organismen groeien en delen het snelst bij: een temperatuur van ongeveer 40 °C, vocht, voeding en de aan- of afwezigheid van zuurstofgas (afhankelijk van de soort).";
+const FC=[["Er is geen voeding aanwezig.","gebruik een voedingsbodem"],["De temperatuur is niet goed.","kweek bij ongeveer 40 °C"],["Er is te weinig vocht.","bevochtig de voedingsbodem"],["Het zuurstofgehalte is niet goed.","pas het contact met zuurstof aan"]];
+const SIT=[["tapijten reinigen met een stoomreiniger","de hoge temperatuur van de stoom doodt de micro-organismen"],["'s ochtends je bed verluchten","het bed droogt en koelt af, zodat micro-organismen minder goed groeien"],["je handen wassen met zeep","je verwijdert de micro-organismen van je handen"],["papieren zakdoekjes gebruiken","je gebruikt elk zakdoekje één keer en gooit het weg, zo verspreid je minder micro-organismen"]];
+const OL=[
+ ["Bij welke temperatuur groeien en delen de meeste micro-organismen het snelst?","ongeveer 40 °C",["ongeveer −18 °C","ongeveer 4 °C","ongeveer 100 °C"],OH],
+ ["Welke omstandigheid is NIET gunstig voor de groei van micro-organismen?","een droge omgeving",["voldoende vocht","voldoende voeding","een temperatuur van ongeveer 40 °C"],OH],
+ ["Wanneer vermenigvuldigen micro-organismen zich het snelst?","tijdens vochtige zomerdagen",["tijdens droge winterdagen","tijdens droge zomerdagen","tijdens vochtige winterdagen"],"Vochtig en warm: dat zijn gunstige omstandigheden voor micro-organismen."],
+ ["Speelt zuurstofgas een rol bij de groei van micro-organismen?","ja, sommige soorten hebben zuurstofgas nodig, andere groeien beter zonder",["nee, zuurstofgas speelt nooit een rol","ja, alle micro-organismen sterven zonder zuurstofgas","nee, alleen licht speelt een rol"],"De aan- of afwezigheid van zuurstofgas is gunstig, afhankelijk van de soort micro-organisme."],
+ ["Wat bedoelt men met 'op kweek zetten'?","micro-organismen voeding geven in ideale omstandigheden, zodat ze zich vermenigvuldigen",["micro-organismen doden","micro-organismen in de diepvries leggen","micro-organismen tellen onder een microscoop"],"Op kweek zetten: je geeft ze voeding en ideale omstandigheden zodat er veel micro-organismen bij komen."],
+ ["Wat gebeurt er als je micro-organismen op een voedingsbodem legt?","ze groeien en delen zich",["ze sterven meteen","er gebeurt niets","ze worden groter maar delen nooit"],"Op een voedingsbodem groeien de micro-organismen en delen ze zich. Zo ontstaan kolonies."],
+ ["Waar vind je veel micro-organismen?","op plaatsen die veel aangeraakt worden, zoals een toetsenbord",["in kokend water","in een steriele petrischaal","op een pas ontsmet oppervlak"],"Waar veel handen komen, zitten veel micro-organismen."],
+ ["Hoe bewaar je brood het best om beschimmeling te voorkomen?","koel en droog",["warm en vochtig","in een natte doek","in de volle zon"],"Schimmels groeien goed bij warmte en vocht. Koel en droog bewaren remt ze af."]
+];
+function omstandQ(){
+ const k=rand(0,5);
+ if(k<2){const f=pick(FC);const q=mc("omstand","Je wilt micro-organismen kweken, maar er groeit niets. "+f[0]+" Wat doe je?",f[1],FC.filter(x=>x!==f).map(x=>x[1]),f[0]+" Oplossing: "+f[1]+".",OH);return q}
+ if(k<4){const s=pick(SIT);return mc("omstand","Waarom vermindert het aantal micro-organismen bij: "+s[0]+"?",s[1],SIT.filter(x=>x!==s).map(x=>x[1]),cap(s[0])+": "+s[1]+".","Denk aan de omstandigheden die micro-organismen nodig hebben: warmte (maar niet te heet), vocht, voeding en zuurstof.")}
+ return fromList("omstand",OL,OH);
+}
+
+/* ---------- effecten en bewaren ---------- */
+const EH="Bewaartechnieken maken de omstandigheden ongunstig: lage temperatuur, geen vocht, geen zuurstofgas of een zure omgeving.";
+const POS=["deeg laten rijzen zodat brood luchtig wordt","wijn maken","bier brouwen","water zuiveren met actief slib","yoghurt maken"],NEG=["een appel die rot","gaatjes in je tanden (tandbederf)","schimmel in de badkamer","brood dat beschimmelt","voedsel dat bederft"];
+const F4=["lage temperatuur","geen vocht","geen zuurstofgas","zure omgeving (lage pH)"];
+const BW=[["diepvriezen",0],["in de koelkast bewaren",0],["vacuüm verpakken",2],["in olie leggen",2],["drogen",1],["pekelen (met veel zout)",1],["inmaken in azijn",3],["confituur maken met veel suiker",1],["vacuüm verpakte komkommer",2,1],["gedroogde worst",1,1],["ingemaakte wortelen in zuur",3,1],["fruit drogen in een voedseldroger",1,1]],BWT=BW.filter(b=>!b[2]);
+const BWX=["Lage temperaturen remmen de groei.","Zonder water kunnen micro-organismen niet overleven.","Zonder zuurstofgas groeien veel micro-organismen niet.","Veel bacteriën en schimmels houden niet van zuur."];
+const EL=[
+ ["Na de houdbaarheidsdatum kan een verpakking 'bol' komen te staan. Waarom?","micro-organismen breken voedingsstoffen af en vormen gassen",["het voedsel bevriest","de verpakking krimpt","er komt zuurstof bij van buiten"],"De micro-organismen in het voedsel zetten voedingsstoffen (bv. suikers) om en daarbij ontstaan gassen."],
+ ["Wat is volgens het weetje de meest efficiënte manier om schadelijke micro-organismen in voeding tegen te gaan?","het voedsel drogen",["het voedsel verwarmen tot 40 °C","het voedsel vochtig houden","het voedsel in de zon leggen"],"Door voedsel te drogen ontneem je de micro-organismen het water dat ze nodig hebben."],
+ ["Waarom kan gedroogd voedsel uit een voedseldroger langer bewaard worden?","het water is eruit gehaald",["er is suiker toegevoegd","het is bevroren","er zit meer zuurstof in"],"Zonder vocht kunnen micro-organismen niet groeien."],
+ ["Waarvoor dienen bewaartechnieken?","om de groei van micro-organismen op voedsel tegen te gaan",["om voedsel sneller te laten bederven","om micro-organismen te kweken","om voedsel zoeter te maken"],"Bewaartechnieken maken de omstandigheden ongunstig voor micro-organismen."]
+];
+function effectQ(){
+ const k=rand(0,6);
+ if(k<2){const p=Math.random()<.5,x=pick(p?POS:NEG);
+  return mcf("effect","Is dit een positief of een negatief effect van micro-organismen: "+x+"?",p?"positief effect":"negatief effect",["positief effect","negatief effect"],
+   p?"Positief: micro-organismen helpen ons bij "+x+".":"Negatief: "+x+" wordt veroorzaakt door micro-organismen.","Positief: bv. brood luchtig maken, wijn maken. Negatief: bv. brood dat beschimmelt.")}
+ if(k<5){const b=pick(BW);return mcf("effect","Welke omgevingsfactor is ongunstig voor micro-organismen bij: "+b[0]+"?",F4[b[1]],F4,cap(b[0])+": "+F4[b[1]]+". "+BWX[b[1]],EH)}
+ if(k===5){const f=rand(0,3),c=pick(BWT.filter(b=>b[1]===f)),w=sample(BWT.filter(b=>b[1]!==f),3);
+  return mc("effect","Welke bewaartechniek gebruikt deze ongunstige omgevingsfactor: "+F4[f]+"?",c[0],w.map(b=>b[0]),cap(c[0])+": "+F4[f]+". "+BWX[f],EH)}
+ return fromList("effect",EL,EH);
+}
+
+/* =========================================================
+   Onderwerpen, menu en examens
+   ========================================================= */
+const TOPICS={
+ conv:{n:"Omzettingen",th:1,g:()=>convQ(pick(CONV))},
+ groot:{n:"Grootheden en eenheden",th:1,g:grootQ},
+ nauw:{n:"Nauwkeurigheid en meetbereik",th:1,g:nauwQ},
+ tabel:{n:"Tabellen en grafieken",th:1,g:tabelQ},
+ verband:{n:"Verbanden",th:1,g:verbandQ},
+ onderz:{n:"Onderzoek",th:1,g:onderzQ},
+ bewerkt:{n:"Bewerkt en onbewerkt",th:2,g:bewerktQ},
+ stoffen:{n:"Voedingsstoffen",th:2,g:stoffenQ},
+ etiket:{n:"Etiketten en rekenen",th:2,g:etiketQ},
+ driehoek:{n:"Voedings- en bewegingsdriehoek",th:2,g:driehoekQ},
+ keuzes:{n:"Gezonde keuzes",th:2,g:keuzesQ},
+ groei:{n:"Verdubbelingstijd",th:3,g:groeiQ},
+ micro:{n:"Microscoop",th:3,g:microQ},
+ omstand:{n:"Groei van micro-organismen",th:3,g:omstandQ},
+ effect:{n:"Effecten en bewaartechnieken",th:3,g:effectQ}
+};
+const T1=["conv","groot","nauw","tabel","verband","onderz"],T2=["bewerkt","stoffen","etiket","driehoek","keuzes"],T3=["groei","micro","omstand","effect"];
+const rep=(t,n)=>Array(n).fill(t);
+const MODES={
+ len1:{t:"Lengtes, buureenheden",d:"Eén of twee stappen op de trap, bv. m naar cm",g:"Start",topic:"conv",sub:"len1"},
+ len2:{t:"Lengtes, alle eenheden",d:"Kommagetallen en grote sprongen, bv. 25,50 km naar m",g:"Gemiddeld",topic:"conv",sub:"len2"},
+ mass:{t:"Massa",d:"kg, g en mg omzetten, soms ook in wetenschappelijke notatie",g:"Gemiddeld",topic:"conv",sub:"mass"},
+ time:{t:"Tijden",d:"Uren, minuten en seconden met de regel van 3",g:"Gemiddeld",topic:"conv",sub:"time"},
+ sci:{t:"Wetenschappelijke notatie",d:"Schrijf als a · 10ⁿ met 1 ≤ a < 10",g:"Uitdaging",topic:"conv",sub:"sci"},
+ book:{t:"Boekoefening",d:"Meerdere omzettingen na elkaar, de laatste in wetenschappelijke notatie",g:"Moeilijk",topic:"conv",sub:"book"},
+ groot:{t:"Grootheden en eenheden",d:"Symbolen, hoofdeenheden, meetinstrumenten, energie en het meetresultaat",g:"Start",topic:"groot"},
+ nauw:{t:"Nauwkeurigheid en meetbereik",d:"Kleinste schaalverdeling, maximale waarde en het nauwkeurigste resultaat",g:"Gemiddeld",topic:"nauw"},
+ tabel:{t:"Tabellen en grafieken",d:"Gegeven en gemeten grootheid, kolomkoppen, assen en aflezen",g:"Gemiddeld",topic:"tabel"},
+ verband:{t:"Verbanden",d:"Recht, omgekeerd of een ander verband, tabellen aanvullen en snelheid",g:"Uitdaging",topic:"verband"},
+ onderz:{t:"Onderzoek",d:"De stappen van een onderzoek, van onderzoeksvraag tot reflectie",g:"Start",topic:"onderz"},
+ bewerkt:{t:"Bewerkt en onbewerkt",d:"Herkennen, toevoegen of verwijderen en juist of fout",g:"Start",topic:"bewerkt"},
+ stoffen:{t:"Voedingsstoffen",d:"Bouw-, brand- en beschermstoffen, vezels en toegevoegde stoffen",g:"Gemiddeld",topic:"stoffen"},
+ etiket:{t:"Etiketten en rekenen",d:"Zetmeel berekenen, klontjes suiker, porties en voedingswaarden",g:"Uitdaging",topic:"etiket"},
+ driehoek:{t:"Voedings- en bewegingsdriehoek",d:"Zones, uitgangspunten, Nutri-Score en een gezonde levensstijl",g:"Gemiddeld",topic:"driehoek"},
+ keuzes:{t:"Gezonde keuzes",d:"Maaltijden gezonder maken, sporten, light en eetdagboeken",g:"Start",topic:"keuzes"},
+ groei:{t:"Verdubbelingstijd",d:"Delingen, machten van 2, tabellen en exponentiële groei",g:"1/8 van het examen",topic:"groei"},
+ micro:{t:"Microscoop",d:"Oculair en objectief, vergroting berekenen en de stappen",g:"Gemiddeld",topic:"micro"},
+ omstand:{t:"Groei van micro-organismen",d:"40 °C, vocht, voeding, zuurstof en waarom ze verminderen",g:"Start",topic:"omstand"},
+ effect:{t:"Effecten en bewaartechnieken",d:"Positief of negatief, en welke factor elke bewaartechniek gebruikt",g:"Gemiddeld",topic:"effect"},
+ mix1:{t:"Alles door elkaar",d:"10 vragen uit thema 1, met 3 levens",g:"Meester",kind:"mix",topics:T1},
+ exam1:{t:"Proefexamen thema 1",d:"15 vragen over alle onderwerpen van thema 1, zonder levens",g:"Examen",kind:"exam",plan:()=>T1.flatMap(t=>rep(t,2)).concat(sample(T1,3))},
+ mix2:{t:"Alles door elkaar",d:"10 vragen uit thema 2, met 3 levens",g:"Meester",kind:"mix",topics:T2},
+ exam2:{t:"Proefexamen thema 2",d:"15 vragen over alle onderwerpen van thema 2, zonder levens",g:"Examen",kind:"exam",plan:()=>T2.flatMap(t=>rep(t,3))},
+ mix3:{t:"Alles door elkaar",d:"10 vragen uit thema 3, met 3 levens",g:"Meester",kind:"mix",topics:T3},
+ exam3:{t:"Proefexamen thema 3",d:"15 vragen over alle onderwerpen van thema 3, zonder levens",g:"Examen",kind:"exam",plan:()=>rep("groei",3).concat(rep("micro",4),rep("omstand",4),rep("effect",4))},
+ exam:{t:"Groot proefexamen thema 1 tot 3",d:"24 vragen over alle thema's, zonder levens. Verdubbelingstijd is 1/8 van de vragen, zoals op je examen.",g:"Examen",kind:"exam",
+  plan:()=>T1.concat(sample(T1,2),T2,sample(T2,2),rep("groei",3),rep("micro",2),rep("omstand",2),rep("effect",2))}
+};
+const THEMES=[
+ {n:"Thema 1",s:"Het Sportlab",groups:[["Omzettingen",["len1","len2","mass","time","sci","book"]],["Meten en verwerken",["groot","nauw","tabel","verband","onderz"]],["Thema 1 oefenen",["mix1","exam1"]]]},
+ {n:"Thema 2",s:"Weet wat je eet",groups:[["Voeding",["bewerkt","stoffen","etiket"]],["Gezond leven",["driehoek","keuzes"]],["Thema 2 oefenen",["mix2","exam2"]]]},
+ {n:"Thema 3",s:"In het klein",groups:[["Micro-organismen",["groei","micro","omstand","effect"]],["Thema 3 oefenen",["mix3","exam3"]]]}
+];
+function genTopic(t,sub){if(t==="conv")return convQ(sub||pick(CONV));return TOPICS[t].g()}
+/*EXPORT*/
+
+/* =========================================================
+   Spel
+   ========================================================= */
+const kindOf=m=>MODES[m].kind||"topic";
+function gen(){
+ const M=MODES[st.mode],k=kindOf(st.mode);
+ if(k==="exam")return genTopic(st.plan[st.i-1]);
+ if(k==="mix")return genTopic(pick(M.topics));
+ return genTopic(M.topic,M.sub);
+}
+const keyOf=q=>[q.ctx,q.qtext,q.show,q.pre,q.html].join("|");
+let st={},tab=+(store("stem-tab")||1);if(!(tab>=1&&tab<=3))tab=1;
+function show(id){["menu","game","end"].forEach(s=>$(s).classList.toggle("hidden",s!==id));
+ if(id==="menu"){$("fill").style.width="0";buildMenu()}
+ window.scrollTo(0,0)}
+function modeBtn(id){
+ const m=MODES[id],b=document.createElement("button"),r=rec(id);
+ b.className="mode"+(kindOf(id)==="exam"?" exam":"");
+ b.innerHTML="<div><b>"+esc(m.t)+"</b><span>"+esc(m.d)+"</span></div><em>"+esc(m.g)+(r?"<br>Record: "+r:"")+"</em>";
+ b.onclick=()=>start(id);return b;
+}
+function buildMenu(){
+ const tb=$("tabs");tb.innerHTML="";
+ THEMES.forEach((T,i)=>{
+  const b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.id="tab"+(i+1);
+  b.setAttribute("aria-selected",String(tab===i+1));b.setAttribute("aria-controls","modes");b.tabIndex=tab===i+1?0:-1;
+  b.innerHTML="<b>"+esc(T.n)+"</b><span>"+esc(T.s)+"</span>";
+  b.onclick=()=>{tab=i+1;store("stem-tab",tab);buildMenu();const f=$("tab"+tab);if(f)f.focus()};
+  tb.appendChild(b);
+ });
+ const box=$("modes");box.innerHTML="";box.setAttribute("aria-labelledby","tab"+tab);
+ THEMES[tab-1].groups.forEach(g=>{
+  const h=document.createElement("h2");h.className="grp";h.textContent=g[0];box.appendChild(h);
+  const grid=document.createElement("div");grid.className="modes";g[1].forEach(id=>grid.appendChild(modeBtn(id)));box.appendChild(grid);
+ });
+ const be=$("bigexam");be.innerHTML="";be.appendChild(modeBtn("exam"));
+}
+$("tabs").addEventListener("keydown",e=>{
+ if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+ e.preventDefault();tab=(tab+(e.key==="ArrowRight"?0:-2)+3)%3+1;store("stem-tab",tab);buildMenu();const f=$("tab"+tab);if(f)f.focus();
+});
+function start(m){
+ const ex=kindOf(m)==="exam",plan=ex?shuf(MODES[m].plan()):null;
+ st={mode:m,i:0,total:ex?plan.length:10,lives:3,score:0,streak:0,right:0,best:0,tp:{},seen:new Set(),plan};
+ show("game");nextQ();
+}
+const over=()=>st.i>=st.total||(kindOf(st.mode)!=="exam"&&st.lives<1);
+function hud(){
+ const ex=kindOf(st.mode)==="exam";
+ $("lives").textContent=ex?"Proefexamen":"♥".repeat(Math.max(st.lives,0))+"♡".repeat(3-Math.max(st.lives,0));
+ $("lives").setAttribute("aria-label",ex?"Proefexamen":st.lives+" levens");
+ $("qn").textContent="Vraag "+st.i+" van "+st.total;
+ $("score").textContent=st.score+" punten";
+ $("fill").style.width=((st.done?st.i:st.i-1)/st.total*100)+"%";
+}
+function render(q){
+ let c="";
+ if(q.ctx)c+="<p>"+esc(q.ctx)+"</p>";
+ if(q.html)c+='<div class="vis">'+q.html+"</div>";
+ $("ctx").innerHTML=c;$("ctx").classList.toggle("hidden",!c);
+ const qt=q.type==="mc"?q.qtext:q.show;
+ $("qt").textContent=qt||"";$("qt").classList.toggle("hidden",!qt);
+ const eq=$("eq"),op=$("opts");
+ if(q.type==="mc"){
+  eq.innerHTML="";eq.classList.add("hidden");
+  if(q.svgOpts)q.corTxt="grafiek "+"ABCD"[q.opts.indexOf(q.cor)]+", "+q.corDesc;
+  op.className="opts"+(q.svgOpts?" svg":"");
+  op.innerHTML=q.opts.map((o,i)=>'<button type="button" class="opt" data-i="'+i+'" aria-pressed="false"'+(q.svgOpts?' aria-label="Grafiek '+"ABCD"[i]+'"':"")+">"+
+   (q.svgOpts?o+'<span class="ol">'+"ABCD"[i]+"</span>":'<span class="on" aria-hidden="true">'+(i+1)+"</span><span>"+esc(o)+"</span>")+"</button>").join("");
+ }else{
+  op.className="opts hidden";op.innerHTML="";eq.classList.remove("hidden");
+  let h="<span>"+esc(q.pre)+"</span>";
+  q.bl.forEach((b,i)=>{
+   h+="<span>=</span>";
+   if(!b.s)h+='<input class="in" id="a'+i+'" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwoord '+(i+1)+(b.u?' in '+esc(b.u):"")+'">';
+   else h+='<input class="in sm" id="a'+i+'" inputmode="decimal" autocomplete="off" aria-label="Getal a"><span>· 10</span><button type="button" class="sg" data-i="'+i+'" aria-label="Min-teken wisselen">±</button><input class="in xs" id="e'+i+'" inputmode="numeric" autocomplete="off" aria-label="Exponent n">';
+   if(b.u)h+="<span>"+esc(b.u)+"</span>";
+  });
+  eq.innerHTML=h;
+ }
+}
+function nextQ(){
+ if(over())return finish();
+ st.i++;st.done=false;st.hu=false;st.sel=null;
+ let q;for(let t=0;t<30;t++){q=gen();if(!st.seen.has(keyOf(q)))break}
+ st.seen.add(keyOf(q));st.q=q;
+ $("instr").textContent=q.instr;
+ render(q);
+ ["hint","fb","nextrow"].forEach(x=>$(x).classList.add("hidden"));
+ $("check").disabled=false;$("hintbtn").disabled=!q.hint.length;
+ hud();
+ const f=q.type==="mc"?$("opts").querySelector(".opt"):$("a0");
+ if(f)f.focus({preventScroll:true});
+ $("game").scrollIntoView({block:"start"});
+}
+function showHint(){
+ const q=st.q;let h=q.hint.map(t=>"<p>"+esc(t)+"</p>").join("");
+ if(q.lad)h+='<div class="lad" aria-label="Eenhedentrap">'+(q.ladU||K).map(u=>"<span"+(q.lad.includes(u)?' class="on"':"")+">"+u+"</span>").join("")+"</div>";
+ $("hint").innerHTML=h;$("hint").classList.remove("hidden");
+}
+function fb(c,t){const f=$("fb");f.className="fb "+c;f.textContent=t}
+function select(i){
+ if(st.done||!st.q||st.q.type!=="mc")return;
+ if(st.sel===i){check();return}
+ st.sel=i;
+ Array.from($("opts").children).forEach((b,j)=>{b.classList.toggle("sel",j===i);b.setAttribute("aria-pressed",j===i)});
+}
+function check(){
+ if(st.done)return;
+ const q=st.q;let ok,near=false;
+ if(q.type==="mc"){
+  if(st.sel==null){fb("bad","Kies eerst een antwoord.");return}
+  ok=q.opts[st.sel]===q.cor;
+  Array.from($("opts").children).forEach((b,i)=>{b.disabled=true;if(q.opts[i]===q.cor)b.classList.add("ok");else if(i===st.sel)b.classList.add("no")});
+ }else{
+  const res=q.bl.map((b,i)=>{
+   const a=parse($("a"+i).value);if(isNaN(a))return null;
+   if(!b.s)return Math.abs(a-b.v)<=Math.max(Math.abs(b.v)*1e-6,b.tol||0);
+   const n=parse($("e"+i).value);if(isNaN(n))return null;
+   const s=sci(b.v),good=Math.abs(a-s.c)<1e-9&&n===s.n;
+   if(!good&&Math.abs(a*Math.pow(10,n)-b.v)<=Math.abs(b.v)*1e-6)near=true;
+   return good;
+  });
+  if(res.includes(null)){fb("bad","Vul alle vakjes in.");return}
+  q.bl.forEach((b,i)=>["a","e"].forEach(p=>{const el=$(p+i);if(el)el.classList.add(res[i]?"ok":"no")}));
+  Array.from(document.querySelectorAll("#eq input")).forEach(el=>{el.readOnly=true});
+  ok=res.every(Boolean);
+ }
+ st.done=true;$("check").disabled=true;$("hintbtn").disabled=true;
+ const tp=st.tp[q.topic]||(st.tp[q.topic]={r:0,n:0});tp.n++;
+ const ex=q.type==="conv"?full(q):q.expl;
+ if(ok){
+  tp.r++;st.streak++;st.right++;st.best=Math.max(st.best,st.streak);
+  const p=(st.hu?5:10)+Math.min(st.streak-1,5);st.score+=p;
+  fb("ok","Juist! +"+p+" punten"+(st.streak>2?" (reeks van "+st.streak+")":"")+". "+ex);
+ }else{
+  if(kindOf(st.mode)!=="exam")st.lives--;
+  st.streak=0;
+  const nt=near?" Let op: bij wetenschappelijke notatie ligt a tussen 1 en 10.":"";
+  let m="Niet juist. ";
+  if(q.type==="mc")m+="Het juiste antwoord is: "+(q.corTxt||q.cor)+". "+q.expl;
+  else if(q.type==="conv")m+="Dit moest het zijn: "+ex+"."+nt;
+  else m+=q.expl+nt;
+  fb("bad",m.trim());
+  if(q.hint.length)showHint();
+ }
+ hud();$("nextrow").classList.remove("hidden");
+ $("next").textContent=over()?"Resultaat":"Volgende";$("next").focus({preventScroll:true});
+}
+function finish(){
+ const k=kindOf(st.mode),ex=k==="exam",old=rec(st.mode),nw=st.score>old;
+ if(nw)rec(st.mode,st.score);
+ show("end");$("fill").style.width="100%";
+ const n=st.i,pct=Math.round(st.right/n*100);
+ $("endmsg").textContent=ex?MODES[st.mode].t+" voltooid":st.lives<1?"Geen levens meer":"Ronde voltooid";
+ $("endscore").textContent=ex?st.right+" / "+st.total:st.score+" punten";
+ let t=(ex?pct+"% juist en "+st.score+" punten. ":st.right+" van "+n+" juist. ")+"Langste reeks: "+st.best+". "+(nw&&st.score>0?"Nieuw record! ":"");
+ const tps=Object.keys(TOPICS).filter(x=>st.tp[x]);
+ if(k!=="topic"){
+  const weak=tps.filter(x=>st.tp[x].r/st.tp[x].n<.75).map(x=>TOPICS[x].n);
+  t+=weak.length?"Oefen nog extra: "+weak.join(", ")+".":"Sterk! Je bent klaar voor het examen.";
+ }else t+=st.right>=9?"Meester! Probeer een moeilijkere categorie.":st.right>=6?"Goed bezig. Nog een ronde om het te laten zitten?":"Gebruik de hint en probeer nog eens, oefening baart kunst.";
+ $("endtxt").textContent=t;
+ const sum=$("sum");
+ if(k!=="topic"&&tps.length){
+  sum.innerHTML=tps.map(x=>{const o=st.tp[x];return "<div><span>"+esc(TOPICS[x].n)+(st.mode==="exam"?" (thema "+TOPICS[x].th+")":"")+"</span><span>"+o.r+" / "+o.n+'</span><span class="b"><i style="width:'+Math.round(o.r/o.n*100)+'%"></i></span></div>'}).join("");
+  sum.classList.remove("hidden");
+ }else sum.classList.add("hidden");
+}
+$("eq").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+$("eq").addEventListener("click",e=>{
+ const b=e.target.closest(".sg");if(!b||st.done)return;
+ const el=$("e"+b.dataset.i);el.value=el.value.charAt(0)==="-"?el.value.slice(1):"-"+el.value;el.focus();
+});
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b)select(+b.dataset.i)});
+document.addEventListener("keydown",e=>{
+ if($("game").classList.contains("hidden")||!st.q||st.q.type!=="mc"||st.done||e.ctrlKey||e.metaKey||e.altKey)return;
+ const n="1234".indexOf(e.key);
+ if(n>-1&&n<st.q.opts.length){e.preventDefault();select(n)}
+});
+$("check").onclick=check;
+$("hintbtn").onclick=()=>{if(!st.done&&st.q.hint.length){st.hu=true;showHint()}};
+$("next").onclick=nextQ;
+$("quit").onclick=()=>show("menu");
+$("tomenu").onclick=()=>show("menu");
+$("again").onclick=()=>start(st.mode);
+buildMenu();
+})();
+</script>
+</body>
+</html>
